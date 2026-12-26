@@ -103,6 +103,7 @@ try {
     "archive",
     "src",
     "examples",
+    "dist/api.js",
     "dist/index.umd.js",
     "dist/index.mjs",
     "dist/__tests__"
@@ -124,6 +125,8 @@ try {
     import { createRequire } from "node:module";
     import * as esm from "yoomoney-sdk";
     const cjs = createRequire(import.meta.url)("yoomoney-sdk");
+    assert.equal(esm.API.name, "API");
+    assert.equal(esm.Auth.name, "Auth");
     assert.equal(cjs.API, esm.API);
     assert.ok(new cjs.YMApiError({ error: "test" }) instanceof esm.YMApiError);
   `

@@ -10,7 +10,7 @@
 
 ### API
 
-Defined in: [src/api.ts:60](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L60)
+Defined in: [src/api.ts:65](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L65)
 
 Имплементирует [основное API YooMoney](https://yoomoney.ru/docs/wallet)
 
@@ -25,7 +25,7 @@ Defined in: [src/api.ts:60](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/
 
 > **new API**(`options`): [`API`](#api)
 
-Defined in: [src/api.ts:65](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L65)
+Defined in: [src/api.ts:70](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L70)
 
 ###### Parameters
 
@@ -43,19 +43,19 @@ Defined in: [src/api.ts:65](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/
 
 > `readonly` **baseURL**: `string`
 
-Defined in: [src/api.ts:62](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L62)
+Defined in: [src/api.ts:67](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L67)
 
 ##### fetchOptions
 
 > `readonly` **fetchOptions**: [`FetchOptions`](index.md#fetchoptions)
 
-Defined in: [src/api.ts:63](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L63)
+Defined in: [src/api.ts:68](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L68)
 
 ##### token
 
 > **token**: `string`
 
-Defined in: [src/api.ts:61](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L61)
+Defined in: [src/api.ts:66](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L66)
 
 #### Methods
 
@@ -63,7 +63,7 @@ Defined in: [src/api.ts:61](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/
 
 > **accountInfo**(`options?`): `Promise`\<[`AccountInfoResponse`](api.types.md#accountinforesponse)\>
 
-Defined in: [src/api.ts:120](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L120)
+Defined in: [src/api.ts:125](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L125)
 
 Получение информации о состоянии счета пользователя.
 
@@ -89,7 +89,7 @@ Defined in: [src/api.ts:120](https://github.com/AlexXanderGrib/yoomoney-sdk/blob
 
 > **call**\<`T`\>(`method`, `parameters`, `options?`): `Promise`\<`T`\>
 
-Defined in: [src/api.ts:87](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L87)
+Defined in: [src/api.ts:92](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L92)
 
 Позволяет совершить вызов произвольного метода API
 
@@ -131,7 +131,7 @@ Defined in: [src/api.ts:87](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/
 
 > **incomingTransferAccept**(`parameters`, `options?`): `Promise`\<[`IncomingTransferAcceptResponse`](api.types.md#incomingtransferacceptresponse)\>
 
-Defined in: [src/api.ts:217](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L217)
+Defined in: [src/api.ts:222](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L222)
 
 ###### Parameters
 
@@ -155,7 +155,7 @@ Defined in: [src/api.ts:217](https://github.com/AlexXanderGrib/yoomoney-sdk/blob
 
 > **incomingTransferReject**(`parameters`, `options?`): `Promise`\<[`IncomingTransferRejectResponse`](api.types.md#incomingtransferrejectresponse)\>
 
-Defined in: [src/api.ts:225](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L225)
+Defined in: [src/api.ts:230](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L230)
 
 ###### Parameters
 
@@ -179,7 +179,7 @@ Defined in: [src/api.ts:225](https://github.com/AlexXanderGrib/yoomoney-sdk/blob
 
 > **operationDetails**(`parameters`, `options?`): `Promise`\<[`Operation`](api.types.md#operation)\>
 
-Defined in: [src/api.ts:155](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L155)
+Defined in: [src/api.ts:160](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L160)
 
 Позволяет получить детальную информацию об операции из истории.
 
@@ -211,7 +211,7 @@ Defined in: [src/api.ts:155](https://github.com/AlexXanderGrib/yoomoney-sdk/blob
 
 > **operationHistory**(`parameters?`, `options?`): `Promise`\<[`OperationHistoryResponse`](api.types.md#operationhistoryresponse)\>
 
-Defined in: [src/api.ts:136](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L136)
+Defined in: [src/api.ts:141](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L141)
 
 Метод позволяет просматривать историю операций (полностью или частично) в постраничном режиме. Записи истории выдаются в обратном хронологическом порядке: от последних к более ранним.
 
@@ -243,7 +243,7 @@ Defined in: [src/api.ts:136](https://github.com/AlexXanderGrib/yoomoney-sdk/blob
 
 > **processPayment**(`parameters`, `options?`): `Promise`\<[`ProcessPaymentResponse`](api.types.md#processpaymentresponse)\>
 
-Defined in: [src/api.ts:209](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L209)
+Defined in: [src/api.ts:214](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L214)
 
 Подтверждение платежа, ранее созданного методом
 [request-payment](https://yoomoney.ru/docs/wallet/process-payments/request-payment).
@@ -275,7 +275,7 @@ Defined in: [src/api.ts:209](https://github.com/AlexXanderGrib/yoomoney-sdk/blob
 
 > **requestPayment**(`parameters`, `options?`): `Promise`\<[`RequestPaymentResponse`](api.types.md#requestpaymentresponse)\>
 
-Defined in: [src/api.ts:182](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L182)
+Defined in: [src/api.ts:187](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L187)
 
 Создание платежа, проверка параметров и возможности приема
 платежа магазином или перевода средств на счет пользователя
@@ -315,7 +315,7 @@ Defined in: [src/api.ts:182](https://github.com/AlexXanderGrib/yoomoney-sdk/blob
 
 ### YMApiError
 
-Defined in: [src/api.ts:19](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L19)
+Defined in: [src/api.ts:24](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L24)
 
 Ошибка, которую выбрасывает API при ошибочном ответе от сервера
 
@@ -329,7 +329,7 @@ Defined in: [src/api.ts:19](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/
 
 > **new YMApiError**(`response`): [`YMApiError`](#ymapierror)
 
-Defined in: [src/api.ts:26](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L26)
+Defined in: [src/api.ts:31](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L31)
 
 Объект ответа
 
@@ -363,7 +363,7 @@ Defined in: [node\_modules/typescript/lib/lib.es2022.error.d.ts:24](https://gith
 
 > **code**: `string`
 
-Defined in: [src/api.ts:20](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L20)
+Defined in: [src/api.ts:25](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L25)
 
 ##### message
 
@@ -389,7 +389,7 @@ Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1074](https://github.com/
 
 > **response**: `AnyRecord`
 
-Defined in: [src/api.ts:26](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L26)
+Defined in: [src/api.ts:31](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L31)
 
 ##### stack?
 
@@ -545,7 +545,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### YMApiVoidResponseError
 
-Defined in: [src/api.ts:39](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L39)
+Defined in: [src/api.ts:44](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L44)
 
 Ошибка, если API возвращает пустую строку ответе
 Скорее всего это связано с отсутствием прав токена
@@ -564,7 +564,7 @@ https://github.com/AlexXanderGrib/yoomoney-sdk/issues/4
 
 > **new YMApiVoidResponseError**(): [`YMApiVoidResponseError`](#ymapivoidresponseerror)
 
-Defined in: [src/api.ts:40](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L40)
+Defined in: [src/api.ts:45](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L45)
 
 ###### Returns
 
@@ -760,7 +760,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### YMError
 
-Defined in: [src/api.ts:9](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L9)
+Defined in: [src/api.ts:14](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L14)
 
 Базовый класс для ошибок API
 Напрямую не инстанциируется, но может использоваться для проверки instanceof
@@ -780,7 +780,7 @@ Defined in: [src/api.ts:9](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/m
 
 > **new YMError**(`message`, `options?`): [`YMError`](#ymerror)
 
-Defined in: [src/api.ts:10](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L10)
+Defined in: [src/api.ts:15](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L15)
 
 ###### Parameters
 
@@ -988,7 +988,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 > **APIOptions** = [`FetchOptions`](index.md#fetchoptions) & `object`
 
-Defined in: [src/api.ts:47](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L47)
+Defined in: [src/api.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L52)
 
 Настройки клиента API и параметры запросов по умолчанию.
 

@@ -61,7 +61,12 @@ app.post(
   notificationChecker.middleware({ memo: false }, (req, res) => {
     // В рабочем магазине проверьте сумму и метку заказа. Обрабатывайте
     // каждый operation_id только один раз, в том числе после перезапуска.
-    if (!req.body.test_notification) console.log(req.body.operation_id, req.body.label);
+    if (!req.body.test_notification) {
+      console.log("Получен перевод", {
+        operationId: req.body.operation_id,
+        label: req.body.label
+      });
+    }
 
     res.writeHead(200, "OK", { "Content-Type": "text/plain" });
     res.end("ok");

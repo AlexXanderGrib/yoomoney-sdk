@@ -97,12 +97,12 @@ test.each([true, false])("Express notifications with memo=%s", async (memo) => {
 
 test("Raw form body is checked on every delivery, even for a known signature", async () => {
   const { app, url } = await createMockServer(false);
-  let processed = 0;
+  const labels: string[] = [];
   app.post(
     "/notify",
     checker.middleware({}, (req, res) => {
-      processed++;
-      res.status(200).send(req.body.label);
+      labels.push(req.body.label);
+      res.sendStatus(200);
     })
   );
   const handleError: ErrorRequestHandler = (error, _req, res, next) => {
@@ -115,10 +115,10 @@ test("Raw form body is checked on every delivery, even for a known signature", a
       method: "POST",
       body: new URLSearchParams(fields)
     });
-  expect(await (await send(card)).text()).toBe(card.label);
+  expect((await send(card)).status).toBe(200);
   expect((await send(card)).status).toBe(200);
   expect((await send({ ...card, amount: "1.00" })).status).toBe(400);
-  expect(processed).toBe(1);
+  expect(labels).toEqual([card.label]);
 });
 
 test("Web requests preserve empty values and reject duplicate fields", async () => {

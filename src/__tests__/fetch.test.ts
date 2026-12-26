@@ -8,6 +8,16 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+test("Clients remove only trailing slashes from the base URL", () => {
+  const path = "https://example.com/" + "/".repeat(10_000) + "wallet";
+  const baseURL = path + "///";
+  expect(new API({ token: "test", baseURL }).baseURL).toBe(path);
+  expect(
+    new Auth({ clientId: "client", redirectUrl: "https://example.com", baseURL })
+      .baseURL
+  ).toBe(path);
+});
+
 test("Client defaults and one-off options merge without leaking into the next call", async () => {
   const { app, url } = await createMockServer();
   app.post("/wallet/operation-history", (req, res) =>

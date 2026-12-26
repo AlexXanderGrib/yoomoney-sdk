@@ -1,6 +1,8 @@
 # <img src="./favicon.svg" width="40" height="40" align="absmiddle" alt="" /> YooMoney SDK
 
-> Неофициальный серверный SDK для API YooMoney. Поддерживает Node.js, Bun и Cloudflare Workers. Включает типы для TypeScript.
+> Unofficial TypeScript SDK for the YooMoney Wallet API.
+
+Серверная библиотека для Node.js, Bun и Cloudflare Workers. Поддерживает авторизацию, операции с кошельком, платёжные формы и проверку уведомлений.
 
 [![Test Status](https://github.com/AlexXanderGrib/yoomoney-sdk/actions/workflows/test.yml/badge.svg)](https://github.com/AlexXanderGrib/yoomoney-sdk)
 [![Downloads](https://img.shields.io/npm/dt/yoomoney-sdk.svg)](https://npmjs.com/package/yoomoney-sdk)

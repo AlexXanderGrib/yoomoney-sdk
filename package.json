@@ -1,7 +1,7 @@
 {
   "name": "yoomoney-sdk",
   "version": "3.0.0",
-  "description": "Unofficial TypeScript SDK for the YooMoney Wallet API, payment forms and notifications",
+  "description": "TypeScript SDK for the YooMoney Wallet API, payment forms and notifications",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "type": "module",
@@ -24,8 +24,7 @@
     "test": "vitest run",
     "test:package": "node scripts/test-package.mjs",
     "typecheck": "tsc --noEmit",
-    "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json",
     "build:dist": "npm run build",
     "build:docs": "typedoc",
     "prepack": "npm run build",
@@ -91,6 +90,7 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
     "untun": "^0.2.2",
+    "vite": "^8.4.6",
     "vitest": "^4.1.12"
   }
 }

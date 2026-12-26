@@ -26,7 +26,7 @@ npm test
 
 Тесты работают на локальном HTTP-сервере без токена и кошелька ЮMoney. В CI зависимости устанавливаются через `npm ci`.
 
-- `npm run build` создаёт ESM-модули и декларации одним запуском TypeScript. В относительных импортах указывайте расширение `.js`.
+- `npm run build` запускает Vite, который очищает `dist` и собирает `dist/index.js` в формате ESM. Затем TypeScript генерирует декларации типов. В относительных импортах указывайте расширение `.js`.
 - `npm run typecheck`, `npm run lint` и `npm test -- --coverage` запускают дополнительные проверки.
 - `npm run build:docs` обновляет [справочник](https://github.com/AlexXanderGrib/yoomoney-sdk/tree/main/docs/api) из комментариев TypeScript. Запускайте при изменении API. Справочник хранится в Git, в npm-архив он не входит. CI проверяет его актуальность через `npm run check:docs`.
 

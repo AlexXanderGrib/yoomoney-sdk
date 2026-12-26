@@ -1,5 +1,5 @@
 import { postForm } from "./form.js";
-import { type FetchOptions, post } from "./fetch.js";
+import { type FetchOptions, post, trimTrailingSlashes } from "./fetch.js";
 
 export type AuthScope =
   | "account-info"
@@ -82,7 +82,7 @@ export class Auth {
       );
     this.clientId = clientId;
     this.redirectUrl = redirectUrl;
-    this.baseURL = baseURL.replace(/\/+$/, "");
+    this.baseURL = trimTrailingSlashes(baseURL);
     this.clientSecret = clientSecret;
     this.fetchOptions = fetchOptions;
   }

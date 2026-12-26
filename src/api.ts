@@ -1,5 +1,10 @@
 import type * as t from "./api.types.js";
-import { type FetchOptions, post, type QueryStringifiable } from "./fetch.js";
+import {
+  type FetchOptions,
+  post,
+  trimTrailingSlashes,
+  type QueryStringifiable
+} from "./fetch.js";
 import type { AnyRecord } from "./shared.types.js";
 
 /**
@@ -67,7 +72,7 @@ export class API {
     if (typeof token !== "string" || !token)
       throw new TypeError("Use new API({ token }) with a non-empty token");
     this.token = token;
-    this.baseURL = baseURL.replace(/\/+$/, "");
+    this.baseURL = trimTrailingSlashes(baseURL);
     this.fetchOptions = fetchOptions;
   }
 

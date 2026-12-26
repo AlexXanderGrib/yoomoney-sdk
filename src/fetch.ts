@@ -23,6 +23,12 @@ export type FetchOptions = Omit<RequestInit, "method" | "body" | "dispatcher"> &
   dispatcher?: { dispatch(...args: never[]): boolean };
 };
 
+export function trimTrailingSlashes(baseURL: string): string {
+  let end = baseURL.length;
+  while (end > 0 && baseURL[end - 1] === "/") end--;
+  return baseURL.slice(0, end);
+}
+
 function requestSignal(signal?: AbortSignal | null, timeout?: number) {
   if (timeout === undefined || signal?.aborted) return { signal };
 
