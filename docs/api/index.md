@@ -2,9 +2,48 @@
 
 ***
 
-[YooMoney SDK](modules.md) / index
+[YooMoney SDK](README.md) / index
 
 # index
+
+## Type Aliases
+
+### FetchOptions
+
+> **FetchOptions** = `Omit`\<`RequestInit`, `"method"` \| `"body"` \| `"dispatcher"`\> & `object`
+
+Defined in: [src/fetch.ts:19](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/fetch.ts#L19)
+
+Параметры встроенного fetch. Метод, тело формы и заголовок авторизации
+API задаёт SDK. Поддержка dispatcher зависит от реализации fetch.
+
+#### Type Declaration
+
+##### dispatcher?
+
+> `optional` **dispatcher?**: `object`
+
+Совместимый с Undici объект. SDK передаёт его без изменений.
+
+###### dispatcher.dispatch()
+
+> **dispatch**(...`args`): `boolean`
+
+###### Parameters
+
+###### args
+
+...`never`[]
+
+###### Returns
+
+`boolean`
+
+##### timeout?
+
+> `optional` **timeout?**: `number`
+
+Таймаут в миллисекундах. Отсчёт начинается заново для каждого запроса.
 
 ## References
 
@@ -20,9 +59,21 @@ Re-exports [API](api.md#api)
 
 ***
 
+### APIOptions
+
+Re-exports [APIOptions](api.md#apioptions)
+
+***
+
 ### Auth
 
 Re-exports [Auth](auth.md#auth)
+
+***
+
+### AuthOptions
+
+Re-exports [AuthOptions](auth.md#authoptions)
 
 ***
 

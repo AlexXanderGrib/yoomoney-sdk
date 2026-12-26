@@ -1,45 +1,16 @@
-/* istanbul ignore file */
-import express, { type Application } from "express";
-import { createServer } from "http";
-import type { AddressInfo } from "net";
+import express from "express";
+import { once } from "node:events";
+import { onTestFinished } from "vitest";
 
-export type MockServer = {
-  url: string;
-  app: Application;
-
-  close(): void;
-};
-
-/**
- *
- * @return {Promise<MockServer>}
- */
-export async function createMockServer(): Promise<MockServer> {
+export async function createMockServer(parseBody = true) {
   const app = express();
-  const server = createServer(app);
-  // eslint-disable-next-line unicorn/consistent-function-scoping
-  let onListening: CallableFunction = () => void 0;
-  const whenReady = new Promise((resolve) => {
-    onListening = resolve;
-  });
-  const host = "localhost";
-  let port = 0;
-  let url = "";
+  if (parseBody) app.use(express.urlencoded({ extended: false }));
 
-  server.listen(port, host, () => {
-    port = (server.address() as AddressInfo).port;
+  const server = app.listen(0, "127.0.0.1");
+  onTestFinished(() => server[Symbol.asyncDispose]());
+  await once(server, "listening");
 
-    url = `http://${host}:${port}`;
-    onListening();
-  });
-
-  await whenReady;
-
-  return {
-    app,
-    url,
-    close() {
-      server.close();
-    }
-  };
+  const address = server.address();
+  if (!address || typeof address === "string") throw new Error("Missing TCP port");
+  return { app, url: `http://127.0.0.1:${address.port}` };
 }

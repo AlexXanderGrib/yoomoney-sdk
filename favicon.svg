@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96" role="img">
+  <title>YooMoney SDK</title>
+  <path fill="#5953ED" d="M3 23 45 2 93 20v53L51 94 3 76Z"/>
+  <path fill="#3633AE" d="M51 41 93 20v53L51 94Z"/>
+  <path fill="#8988FF" d="M3 23 45 2 93 20 51 41Z"/>
+  <path fill="#D1D1FF" d="M17 16 31 9 79 27 65 34Z"/>
+  <path fill="#A4A3FF" d="M65 34 79 27v17l-7-.5-7 7.5Z"/>
+  <path fill="#fff" transform="matrix(1 .375 0 1 10 36.625)" d="M0 0h9.5L17 13 24.5 0H34L22 20v16H12V20Z"/>
+</svg>

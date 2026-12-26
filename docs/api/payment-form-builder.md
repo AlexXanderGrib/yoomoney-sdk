@@ -2,7 +2,7 @@
 
 ***
 
-[YooMoney SDK](modules.md) / payment-form-builder
+[YooMoney SDK](README.md) / payment-form-builder
 
 # payment-form-builder
 
@@ -10,7 +10,7 @@
 
 ### PaymentFormBuilder
 
-Defined in: [payment-form-builder.ts:172](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L172)
+Defined in: [src/payment-form-builder.ts:121](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L121)
 
 Генерирует HTML формы для переводов
  PaymentFormBuilder
@@ -21,7 +21,7 @@ Defined in: [payment-form-builder.ts:172](https://github.com/AlexXanderGrib/yoom
 
 > **new PaymentFormBuilder**(`config?`, `url?`): [`PaymentFormBuilder`](#paymentformbuilder)
 
-Defined in: [payment-form-builder.ts:181](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L181)
+Defined in: [src/payment-form-builder.ts:130](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L130)
 
 Creates an instance of PaymentFormBuilder.
 
@@ -47,21 +47,21 @@ Creates an instance of PaymentFormBuilder.
 
 > `readonly` **config**: [`FormConfig`](#formconfig)
 
-Defined in: [payment-form-builder.ts:182](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L182)
+Defined in: [src/payment-form-builder.ts:131](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L131)
 
 Изначальные настройки формы
 
-##### ~~setComment()~~
+##### ~~setComment~~
 
 > `readonly` **setComment**: (`value`) => `this`
 
-Defined in: [payment-form-builder.ts:262](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L262)
+Defined in: [src/payment-form-builder.ts:210](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L210)
 
 ###### Parameters
 
 ###### value
 
-`undefined` | `string`
+`string` \| `undefined`
 
 ###### Returns
 
@@ -71,17 +71,17 @@ Defined in: [payment-form-builder.ts:262](https://github.com/AlexXanderGrib/yoom
 
 **Поле игнорируется ЮMoney**
 
-##### ~~setFormComment()~~
+##### ~~setFormComment~~
 
 > `readonly` **setFormComment**: (`value`) => `this`
 
-Defined in: [payment-form-builder.ts:258](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L258)
+Defined in: [src/payment-form-builder.ts:206](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L206)
 
 ###### Parameters
 
 ###### value
 
-`undefined` | `string`
+`string` \| `undefined`
 
 ###### Returns
 
@@ -91,65 +91,65 @@ Defined in: [payment-form-builder.ts:258](https://github.com/AlexXanderGrib/yoom
 
 **Поле игнорируется ЮMoney**
 
-##### setLabel()
+##### setLabel
 
 > `readonly` **setLabel**: (`value`) => `this`
 
-Defined in: [payment-form-builder.ts:253](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L253)
+Defined in: [src/payment-form-builder.ts:201](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L201)
 
 ###### Parameters
 
 ###### value
 
-`undefined` | `string`
+`string` \| `undefined`
 
 ###### Returns
 
 `this`
 
-##### setPaymentType()
+##### setPaymentType
 
 > `readonly` **setPaymentType**: (`value`) => `this`
 
-Defined in: [payment-form-builder.ts:252](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L252)
+Defined in: [src/payment-form-builder.ts:200](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L200)
 
 ###### Parameters
 
 ###### value
 
-`undefined` | `AutoComplete`\<[`PaymentType`](#paymenttype-1)\>
+`AutoComplete`\<[`PaymentType`](#paymenttype-1)\> \| `undefined`
 
 ###### Returns
 
 `this`
 
-##### setQuickPayForm()
+##### setQuickPayForm
 
 > `readonly` **setQuickPayForm**: (`value`) => `this`
 
-Defined in: [payment-form-builder.ts:251](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L251)
+Defined in: [src/payment-form-builder.ts:199](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L199)
 
 ###### Parameters
 
 ###### value
 
-`undefined` | `AutoComplete`\<`"button"`\>
+`AutoComplete`\<`"button"`\> \| `undefined`
 
 ###### Returns
 
 `this`
 
-##### ~~setShortDest()~~
+##### ~~setShortDest~~
 
 > `readonly` **setShortDest**: (`value`) => `this`
 
-Defined in: [payment-form-builder.ts:260](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L260)
+Defined in: [src/payment-form-builder.ts:208](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L208)
 
 ###### Parameters
 
 ###### value
 
-`undefined` | `string`
+`string` \| `undefined`
 
 ###### Returns
 
@@ -159,17 +159,17 @@ Defined in: [payment-form-builder.ts:260](https://github.com/AlexXanderGrib/yoom
 
 **Поле игнорируется ЮMoney**
 
-##### ~~setTargets()~~
+##### ~~setTargets~~
 
 > `readonly` **setTargets**: (`value`) => `this`
 
-Defined in: [payment-form-builder.ts:256](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L256)
+Defined in: [src/payment-form-builder.ts:204](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L204)
 
 ###### Parameters
 
 ###### value
 
-`undefined` | `string`
+`string` \| `undefined`
 
 ###### Returns
 
@@ -183,49 +183,15 @@ Defined in: [payment-form-builder.ts:256](https://github.com/AlexXanderGrib/yoom
 
 > `readonly` **url**: `string` = `FORM_ACTION_URL`
 
-Defined in: [payment-form-builder.ts:183](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L183)
+Defined in: [src/payment-form-builder.ts:132](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L132)
 
 #### Methods
-
-##### \_makeSetter()
-
-> `private` **\_makeSetter**\<`T`\>(`field`): (`value`) => `this`
-
-Defined in: [payment-form-builder.ts:193](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L193)
-
-Генерирует стандартные сеттеры
-
-###### Type Parameters
-
-###### T
-
-`T` *extends* keyof [`FormConfig`](#formconfig)
-
-###### Parameters
-
-###### field
-
-`T`
-
-###### Returns
-
-> (`value`): `this`
-
-###### Parameters
-
-###### value
-
-[`FormConfig`](#formconfig)\[`T`\]
-
-###### Returns
-
-`this`
 
 ##### buildHtml()
 
 > **buildHtml**(`fullPage?`): `string`
 
-Defined in: [payment-form-builder.ts:313](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L313)
+Defined in: [src/payment-form-builder.ts:261](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L261)
 
 Генерирует HTML на основе заданных параметров
 
@@ -243,7 +209,7 @@ Defined in: [payment-form-builder.ts:313](https://github.com/AlexXanderGrib/yoom
 
 > **requireAddress**(`doRequire?`): `this`
 
-Defined in: [payment-form-builder.ts:281](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L281)
+Defined in: [src/payment-form-builder.ts:229](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L229)
 
 ###### Parameters
 
@@ -263,7 +229,7 @@ Defined in: [payment-form-builder.ts:281](https://github.com/AlexXanderGrib/yoom
 
 > **requireEmail**(`doRequire?`): `this`
 
-Defined in: [payment-form-builder.ts:292](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L292)
+Defined in: [src/payment-form-builder.ts:240](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L240)
 
 ###### Parameters
 
@@ -283,7 +249,7 @@ Defined in: [payment-form-builder.ts:292](https://github.com/AlexXanderGrib/yoom
 
 > **requireFio**(`doRequire?`): `this`
 
-Defined in: [payment-form-builder.ts:270](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L270)
+Defined in: [src/payment-form-builder.ts:218](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L218)
 
 ###### Parameters
 
@@ -303,7 +269,7 @@ Defined in: [payment-form-builder.ts:270](https://github.com/AlexXanderGrib/yoom
 
 > **requirePhone**(`doRequire?`): `this`
 
-Defined in: [payment-form-builder.ts:303](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L303)
+Defined in: [src/payment-form-builder.ts:251](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L251)
 
 ###### Parameters
 
@@ -323,7 +289,7 @@ Defined in: [payment-form-builder.ts:303](https://github.com/AlexXanderGrib/yoom
 
 > **setAmount**(`amount`): `this`
 
-Defined in: [payment-form-builder.ts:206](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L206)
+Defined in: [src/payment-form-builder.ts:158](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L158)
 
 Задаёт сумму платежа
 
@@ -331,15 +297,15 @@ Defined in: [payment-form-builder.ts:206](https://github.com/AlexXanderGrib/yoom
 
 ###### amount
 
-Сумма
+`string` \| `number`
 
-`string` | `number`
+Сумма
 
 ###### Returns
 
 `this`
 
-###### Alias
+###### See
 
 [setSum](#setsum)
 
@@ -347,7 +313,7 @@ Defined in: [payment-form-builder.ts:206](https://github.com/AlexXanderGrib/yoom
 
 > **setReceiver**(`receiver`): `this`
 
-Defined in: [payment-form-builder.ts:235](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L235)
+Defined in: [src/payment-form-builder.ts:183](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L183)
 
 Задаёт получателя платежа
 
@@ -355,9 +321,9 @@ Defined in: [payment-form-builder.ts:235](https://github.com/AlexXanderGrib/yoom
 
 ###### receiver
 
-Получатель
+`string` \| `number`
 
-`string` | `number`
+Получатель
 
 ###### Returns
 
@@ -367,7 +333,7 @@ Defined in: [payment-form-builder.ts:235](https://github.com/AlexXanderGrib/yoom
 
 > **setSuccessURL**(`url`): `this`
 
-Defined in: [payment-form-builder.ts:246](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L246)
+Defined in: [src/payment-form-builder.ts:194](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L194)
 
 Задаёт URL перенаправления после успешного платежа
 
@@ -375,9 +341,9 @@ Defined in: [payment-form-builder.ts:246](https://github.com/AlexXanderGrib/yoom
 
 ###### url
 
-URL
+`string` \| `URL`
 
-`string` | `URL`
+URL
 
 ###### Returns
 
@@ -387,7 +353,7 @@ URL
 
 > **setSum**(`amount`): `this`
 
-Defined in: [payment-form-builder.ts:221](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L221)
+Defined in: [src/payment-form-builder.ts:169](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L169)
 
 Задаёт сумму платежа
 
@@ -395,15 +361,15 @@ Defined in: [payment-form-builder.ts:221](https://github.com/AlexXanderGrib/yoom
 
 ###### amount
 
-Сумма
+`string` \| `number`
 
-`string` | `number`
+Сумма
 
 ###### Returns
 
 `this`
 
-###### Alias
+###### See
 
 [setAmount](#setamount)
 
@@ -413,15 +379,15 @@ Defined in: [payment-form-builder.ts:221](https://github.com/AlexXanderGrib/yoom
 
 > **FormConfig** = `object`
 
-Defined in: [payment-form-builder.ts:21](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L21)
+Defined in: [src/payment-form-builder.ts:20](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L20)
 
 #### Properties
 
 ##### ~~comment?~~
 
-> `optional` **comment**: `string`
+> `optional` **comment?**: `string`
 
-Defined in: [payment-form-builder.ts:84](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L84)
+Defined in: [src/payment-form-builder.ts:77](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L77)
 
 Поле, в котором можно передать комментарий отправителя перевода. (До 200 символов)
 
@@ -431,9 +397,9 @@ Defined in: [payment-form-builder.ts:84](https://github.com/AlexXanderGrib/yoomo
 
 ##### ~~formComment?~~
 
-> `optional` **formComment**: `string`
+> `optional` **formComment?**: `string`
 
-Defined in: [payment-form-builder.ts:66](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L66)
+Defined in: [src/payment-form-builder.ts:59](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L59)
 
 Название перевода в истории отправителя (для переводов из кошелька или с привязанной карты). Отображается в кошельке отправителя.
 
@@ -445,17 +411,17 @@ Defined in: [payment-form-builder.ts:66](https://github.com/AlexXanderGrib/yoomo
 
 ##### label?
 
-> `optional` **label**: `string`
+> `optional` **label?**: `string`
 
-Defined in: [payment-form-builder.ts:76](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L76)
+Defined in: [src/payment-form-builder.ts:69](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L69)
 
 Метка, которую сайт или приложение присваивает конкретному переводу. Например, в качестве метки можно указывать код или идентификатор заказа. (До 64 символов)
 
 ##### ~~needAddress?~~
 
-> `optional` **needAddress**: `boolean`
+> `optional` **needAddress?**: `boolean`
 
-Defined in: [payment-form-builder.ts:119](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L119)
+Defined in: [src/payment-form-builder.ts:112](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L112)
 
 Нужен адрес отправителя.
 
@@ -465,9 +431,9 @@ Defined in: [payment-form-builder.ts:119](https://github.com/AlexXanderGrib/yoom
 
 ##### ~~needEmail?~~
 
-> `optional` **needEmail**: `boolean`
+> `optional` **needEmail?**: `boolean`
 
-Defined in: [payment-form-builder.ts:103](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L103)
+Defined in: [src/payment-form-builder.ts:96](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L96)
 
 Нужна электронная почты отправителя.
 
@@ -477,9 +443,9 @@ Defined in: [payment-form-builder.ts:103](https://github.com/AlexXanderGrib/yoom
 
 ##### ~~needFio?~~
 
-> `optional` **needFio**: `boolean`
+> `optional` **needFio?**: `boolean`
 
-Defined in: [payment-form-builder.ts:95](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L95)
+Defined in: [src/payment-form-builder.ts:88](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L88)
 
 Нужны ФИО отправителя.
 
@@ -489,9 +455,9 @@ Defined in: [payment-form-builder.ts:95](https://github.com/AlexXanderGrib/yoomo
 
 ##### ~~needPhone?~~
 
-> `optional` **needPhone**: `boolean`
+> `optional` **needPhone?**: `boolean`
 
-Defined in: [payment-form-builder.ts:111](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L111)
+Defined in: [src/payment-form-builder.ts:104](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L104)
 
 Нужен телефон отправителя.
 
@@ -501,9 +467,9 @@ Defined in: [payment-form-builder.ts:111](https://github.com/AlexXanderGrib/yoom
 
 ##### paymentType?
 
-> `optional` **paymentType**: `AutoComplete`\<[`PaymentType`](#paymenttype-1)\>
+> `optional` **paymentType?**: `AutoComplete`\<[`PaymentType`](#paymenttype-1)\>
 
-Defined in: [payment-form-builder.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L52)
+Defined in: [src/payment-form-builder.ts:45](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L45)
 
 Способ оплаты. Возможные значения:
 
@@ -513,29 +479,25 @@ Defined in: [payment-form-builder.ts:52](https://github.com/AlexXanderGrib/yoomo
 
 ##### quickPayForm?
 
-> `optional` **quickPayForm**: `AutoComplete`\<[`QuickPayForm`](#quickpayform-1)\>
+> `optional` **quickPayForm?**: `AutoComplete`\<[`QuickPayForm`](#quickpayform-1)\>
 
-Defined in: [payment-form-builder.ts:35](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L35)
+Defined in: [src/payment-form-builder.ts:28](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L28)
 
-Возможные значения:
-
-`button` — единственное валидной значение;
-
-Остальные сохранены для обратной совместимости
+Для формы ЮMoney используйте `button` (по умолчанию).
 
 ##### receiver
 
 > **receiver**: `string`
 
-Defined in: [payment-form-builder.ts:25](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L25)
+Defined in: [src/payment-form-builder.ts:24](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L24)
 
 Номер кошелька ЮMoney, на который нужно зачислять деньги отправителей.
 
 ##### ~~shortDest?~~
 
-> `optional` **shortDest**: `string`
+> `optional` **shortDest?**: `string`
 
-Defined in: [payment-form-builder.ts:74](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L74)
+Defined in: [src/payment-form-builder.ts:67](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L67)
 
 Название перевода на странице подтверждения. Рекомендуем делать его таким же, как `formComment`.
 
@@ -545,9 +507,9 @@ Defined in: [payment-form-builder.ts:74](https://github.com/AlexXanderGrib/yoomo
 
 ##### successURL?
 
-> `optional` **successURL**: `string`
+> `optional` **successURL?**: `string`
 
-Defined in: [payment-form-builder.ts:87](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L87)
+Defined in: [src/payment-form-builder.ts:80](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L80)
 
 URL-адрес для редиректа после совершения перевода.
 
@@ -555,15 +517,15 @@ URL-адрес для редиректа после совершения пер�
 
 > **sum**: `number`
 
-Defined in: [payment-form-builder.ts:57](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L57)
+Defined in: [src/payment-form-builder.ts:50](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L50)
 
 Сумма перевода (спишется с отправителя).
 
 ##### ~~targets?~~
 
-> `optional` **targets**: `string`
+> `optional` **targets?**: `string`
 
-Defined in: [payment-form-builder.ts:42](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L42)
+Defined in: [src/payment-form-builder.ts:35](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L35)
 
 Назначение платежа. (До 150 символов)
 
@@ -577,7 +539,7 @@ Defined in: [payment-form-builder.ts:42](https://github.com/AlexXanderGrib/yoomo
 
 > **PaymentType** = *typeof* [`PaymentType`](#paymenttype-2)\[keyof *typeof* [`PaymentType`](#paymenttype-2)\]
 
-Defined in: [payment-form-builder.ts:5](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L5)
+Defined in: [src/payment-form-builder.ts:4](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L4)
 
 ***
 
@@ -585,7 +547,7 @@ Defined in: [payment-form-builder.ts:5](https://github.com/AlexXanderGrib/yoomon
 
 > **QuickPayForm** = *typeof* [`QuickPayForm`](#quickpayform-2)\[keyof *typeof* [`QuickPayForm`](#quickpayform-2)\]
 
-Defined in: [payment-form-builder.ts:15](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L15)
+Defined in: [src/payment-form-builder.ts:14](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L14)
 
 ## Variables
 
@@ -593,7 +555,7 @@ Defined in: [payment-form-builder.ts:15](https://github.com/AlexXanderGrib/yoomo
 
 > `const` **PaymentType**: `object`
 
-Defined in: [payment-form-builder.ts:5](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L5)
+Defined in: [src/payment-form-builder.ts:4](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L4)
 
 #### Type Declaration
 
@@ -619,7 +581,7 @@ Defined in: [payment-form-builder.ts:5](https://github.com/AlexXanderGrib/yoomon
 
 > `const` **QuickPayForm**: `object`
 
-Defined in: [payment-form-builder.ts:15](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/payment-form-builder.ts#L15)
+Defined in: [src/payment-form-builder.ts:14](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/payment-form-builder.ts#L14)
 
 #### Type Declaration
 

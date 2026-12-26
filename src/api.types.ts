@@ -1,5 +1,5 @@
 /* istanbul ignore file */
-import type { CardType } from "./shared.types";
+import type { CardType } from "./shared.types.js";
 
 type AccountBalanceDetails = {
   /**
@@ -40,7 +40,7 @@ type AccountLinkedCard = {
    * - `AmericanExpress`
    * - `JCB`
    */
-  type: CardType;
+  type?: CardType;
 };
 
 export type AccountInfoResponse = {
@@ -76,7 +76,7 @@ export type AccountInfoResponse = {
    *
    * см. [Параметры объекта balance_details](https://yoomoney.ru/docs/wallet/user-account/account-info#response-nested-balance-details)
    */
-  balance_details: AccountBalanceDetails;
+  balance_details?: AccountBalanceDetails;
 
   /**
    * Информация о привязанных банковских картах.
@@ -96,7 +96,6 @@ export type OperationHistoryParameters = {
    *
    * - `deposition` — пополнение счета (приход);
    * - `payment` — платежи со счета (расход);
-   * - `incoming-transfers-unaccepted` — непринятые входящие P2P-переводы любого типа.
    *
    * Типы операций перечисляются через пробел. Если параметр отсутствует, выводятся все операции.
    */
@@ -151,6 +150,7 @@ type DigitalGood = {
 
 type DigitalGoodsDescription = {
   article: DigitalGood[];
+  bonus?: Omit<DigitalGood, "merchantArticleId">[];
   [key: string]: any;
 };
 
@@ -180,7 +180,7 @@ export type Operation = {
   /**
    * Метка платежа. Присутствует для входящих и исходящих переводов другим пользователям ЮMoney, у которых был указан параметр `label` вызова [request-payment](https://yoomoney.ru/docs/wallet/process-payments/request-payment#request-transfer-label).
    */
-  label: string;
+  label?: string;
 
   /**
    * Идентификатор получателя перевода. Присутствует для исходящих переводов другим пользователям.
@@ -204,19 +204,19 @@ export type Operation = {
    */
   comment?: string;
   /**
-   * Перевод защищен кодом протекции. Присутствует для переводов другим пользователям.
+   * @deprecated Только для старых переводов с кодом протекции.
    */
   codepro?: boolean;
   /**
-   * Код протекции. Присутствует для исходящих переводов, защищенных кодом протекции.
+   * @deprecated Только для старых переводов с кодом протекции.
    */
   protection_code?: string;
   /**
-   * Дата и время истечения срока действия кода протекции. Присутствует для входящих и исходящих переводов (от/другим) пользователям, защищенных кодом протекции.
+   * @deprecated Только для старых переводов с кодом протекции.
    */
   expires?: string;
   /**
-   * Дата и время приема или отмены перевода, защищенного кодом протекции. Присутствует для входящих и исходящих переводов, защищенных кодом протекции. Если перевод еще не принят или не отвергнут получателем, поле отсутствует.
+   * @deprecated Только для старых переводов с кодом протекции.
    */
   answer_datetime?: string;
   /**
@@ -242,7 +242,7 @@ export type Operation = {
   /**
    * Данные о цифровом товаре (пин-коды и бонусы игр, iTunes, Xbox, etc.) Поле присутствует при успешном платеже в магазины цифровых товаров. Описание формата
    */
-  digital_goods: DigitalGoodsDescription;
+  digital_goods?: DigitalGoodsDescription;
   /**
    * Краткое описание операции (название магазина или источник пополнения).
    */
@@ -256,8 +256,8 @@ export type Operation = {
    * - `payment-shop` — исходящий платеж в магазин;
    * - `outgoing-transfer` — исходящий P2P-перевод любого типа;
    * - `deposition` — зачисление;
-   * - `incoming-transfer` — входящий перевод или перевод [до востребования](https://yoomoney.ru/page?id=525218);
-   * - `incoming-transfer-protected` — входящий перевод с [кодом протекции](https://yoomoney.ru/page?id=525218).
+   * - `incoming-transfer` — входящий перевод.
+   * Для старых операций сохранено значение `incoming-transfer-protected`.
    */
   type:
     | "payment-shop"
@@ -270,7 +270,7 @@ export type Operation = {
 };
 
 export type OperationHistoryResponse = {
-  next_record: string;
+  next_record?: string;
   operations: Operation[];
   [key: string]: any;
 };
@@ -286,38 +286,37 @@ export type OperationDetailsParameters = {
 /**
  * Перевод средств на счета других пользователей
  */
-export type P2PPaymentRequest = Pick<
-  Operation,
-  "amount" | "amount_due" | "comment" | "message" | "codepro"
-> & {
-  /**
-   * Идентификатор получателя перевода (номер счета, номер телефона или email).
-   */
-  to: string;
+export type P2PPaymentRequest = (
+  { amount: number; amount_due?: never } | { amount_due: number; amount?: never }
+) &
+  Pick<Operation, "comment" | "message"> & {
+    /**
+     * Идентификатор получателя перевода (номер счета, номер телефона или email).
+     */
+    to: string;
 
-  /**
-   * Фиксированное значение: `p2p`.
-   */
-  pattern_id: "p2p";
+    /**
+     * Фиксированное значение: `p2p`.
+     */
+    pattern_id: "p2p";
 
-  /**
-   * Число дней, в течении которых:
-   * - получатель перевода может ввести код протекции и получить перевод на свой счет,
-   * - получатель перевода до востребования может получить перевод.
-   *
-   * Значение параметра должно находиться в интервале от 1 до 365. Необязательный параметр. По умолчанию `1`.
-   */
-  expire_period?: number;
+    /** Для перевода по номеру телефона в примере ЮMoney указано phone. */
+    identifier_type?: "phone";
 
-  /**
-   * Метка платежа. Необязательный параметр.
-   */
-  label?: string;
-  [key: string]: any;
-};
+    /** @deprecated Переводы с кодом протекции больше не поддерживаются. */
+    codepro?: boolean;
+    /** @deprecated Срок протекции отсутствует в текущем API. */
+    expire_period?: number;
+
+    /**
+     * Метка платежа. Необязательный параметр.
+     */
+    label?: string;
+    [key: string]: any;
+  };
 
 /**
- * Платеж за сотовую связь
+ * @deprecated Шаблон phone-topup не описан в актуальном справочнике ЮMoney.
  */
 export type PhoneProviderPaymentRequest = {
   /**
@@ -344,13 +343,13 @@ export type RequestPaymentParameters =
   | { pattern_id: string; [key: string]: string };
 
 export type RequestPaymentMoneySource = {
-  wallet: {
+  wallet?: {
     /**
      * Признак того, что данный метод платежа разрешен пользователем.
      */
     allowed: boolean;
   };
-  cards: {
+  cards?: {
     /**
      * Признак того, что данный метод платежа разрешен пользователем.
      */
@@ -358,8 +357,8 @@ export type RequestPaymentMoneySource = {
     /**
      * Признак необходимости требования CVV2/CVC2 кода для авторизации оплаты по банковской карте.
      */
-    csc_required: boolean;
-    items: (AccountLinkedCard & {
+    csc_required?: boolean;
+    items?: (Partial<AccountLinkedCard> & {
       /**
        * Идентификатор привязанной к счету банковской карты. Его необходимо указать в методе `process-payment` для совершения платежа выбранной картой.
        */
@@ -413,15 +412,15 @@ export type RequestPaymentResponse = BaseApiErrors & {
    * - `named` — именной счет;
    * - `identified` — идентифицированный счет
    */
-  recipient_account_status: AccountInfoResponse["account_status"];
+  recipient_account_status?: AccountInfoResponse["account_status"];
 
   /**
    * [Тип счета получателя](https://yoomoney.ru/docs/wallet/process-payments/request-payment#response-recipient). Параметр присутствует при успешном выполнении метода в случае перевода средств на счет в ЮMoney другого пользователя.
    */
-  recipient_account_type: AccountInfoResponse["account_type"];
+  recipient_account_type?: AccountInfoResponse["account_type"];
 
   /**
-   * Код протекции для данного перевода. Параметр присутствует, если был указан входной параметр `codepro=true`. Строка из 4-х десятичных цифр, может включать в себя ведущие нули. Параметр должен обрабатываться как строка.
+   * @deprecated Только для старых переводов с кодом протекции.
    */
   protection_code?: string;
 
@@ -479,7 +478,8 @@ export type ProcessPaymentResponse = {
    * - `ext_auth_required` — для завершения авторизации платежа с использованием банковской карты требуется аутентификация по технологии 3‑D Secure.
    * - все прочие значения — состояние платежа неизвестно. Приложению следует повторить запрос с теми же параметрами спустя некоторое время.
    */
-  status: "success" | "refused" | "in_progress" | "ext_auth_required" | "*";
+  status:
+    "success" | "refused" | "in_progress" | "ext_auth_required" | (string & {});
 
   /**
    * [Код ошибки](https://yoomoney.ru/docs/wallet/process-payments/request-payment#errors) при проведении платежа (пояснение к полю `status`). Присутствует только при ошибках.
@@ -491,7 +491,7 @@ export type ProcessPaymentResponse = {
   /**
    * Идентификатор проведенного платежа. Присутствует только при успешном выполнении метода. Этот параметр соответствует параметру `operation_id` в методах [operation-history](https://yoomoney.ru/docs/wallet/user-account/operation-history) и [operation-details](https://yoomoney.ru/docs/wallet/user-account/operation-details) истории плательщика.
    */
-  payment_id: string;
+  payment_id?: string;
 
   /**
    * Текущий баланс счета пользователя. Присутствует при выполнении следующих условий:

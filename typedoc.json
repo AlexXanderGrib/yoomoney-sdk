@@ -1,6 +1,7 @@
 {
   "name": "YooMoney SDK",
   "out": "./docs/api",
+  "readme": "none",
   "entryPoints": [
     "./src/index.ts",
     "./src/payment-form-builder.ts",
@@ -9,21 +10,21 @@
     "./src/notifications.ts",
     "./src/api.types.ts"
   ],
-  "exclude": [
-    "src/__test__",
-    "**/node_modules/**"
+  "tsconfig": "./tsconfig.build.json",
+  "plugin": ["typedoc-plugin-markdown"],
+  "router": "module",
+  "intentionallyNotExported": [
+    "AccountBalanceDetails",
+    "AccountLinkedCard",
+    "AnyRecord",
+    "AutoComplete",
+    "BaseApiErrors",
+    "DigitalGoodsDescription",
+    "MiddlewareRequest",
+    "MiddlewareResponse",
+    "Next",
+    "QueryStringifiable"
   ],
-  "externalPattern": [
-    "**/node_modules/**"
-  ],
-  "excludePrivate": false,
-  "hideGenerator": false,
-  "readme": "README.md",
-  "theme": "default",
-  "tsconfig": "./tsconfig.json",
-  "plugin": [
-    "typedoc-plugin-markdown"
-  ],
-  "outputFileStrategy": "modules",
-  "cleanOutputDir": true
+  "disableGit": true,
+  "sourceLinkTemplate": "https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/{path}#L{line}"
 }

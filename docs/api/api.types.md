@@ -2,7 +2,7 @@
 
 ***
 
-[YooMoney SDK](modules.md) / api.types
+[YooMoney SDK](README.md) / api.types
 
 # api.types
 
@@ -12,11 +12,11 @@
 
 > **AccountInfoResponse** = `object`
 
-Defined in: [api.types.ts:46](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L46)
+Defined in: [src/api.types.ts:46](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L46)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
@@ -24,7 +24,7 @@ Defined in: [api.types.ts:46](https://github.com/AlexXanderGrib/yoomoney-sdk/blo
 
 > **account**: `string`
 
-Defined in: [api.types.ts:50](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L50)
+Defined in: [src/api.types.ts:50](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L50)
 
 Номер счета пользователя.
 
@@ -32,7 +32,7 @@ Defined in: [api.types.ts:50](https://github.com/AlexXanderGrib/yoomoney-sdk/blo
 
 > **account\_status**: `"anonymous"` \| `"named"` \| `"identified"`
 
-Defined in: [api.types.ts:65](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L65)
+Defined in: [src/api.types.ts:65](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L65)
 
 Статус пользователя. Возможные значения:
 - `anonymous` — анонимный счет;
@@ -43,7 +43,7 @@ Defined in: [api.types.ts:65](https://github.com/AlexXanderGrib/yoomoney-sdk/blo
 
 > **account\_type**: `"personal"` \| `"professional"`
 
-Defined in: [api.types.ts:72](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L72)
+Defined in: [src/api.types.ts:72](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L72)
 
 Тип счета пользователя. Возможные значения:
 - `personal` — счет пользователя в ЮMoney;
@@ -53,15 +53,15 @@ Defined in: [api.types.ts:72](https://github.com/AlexXanderGrib/yoomoney-sdk/blo
 
 > **balance**: `number`
 
-Defined in: [api.types.ts:54](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L54)
+Defined in: [src/api.types.ts:54](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L54)
 
 Баланс счета пользователя.
 
-##### balance\_details
+##### balance\_details?
 
-> **balance\_details**: `AccountBalanceDetails`
+> `optional` **balance\_details?**: `AccountBalanceDetails`
 
-Defined in: [api.types.ts:79](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L79)
+Defined in: [src/api.types.ts:79](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L79)
 
 [Расширенная информация о балансе](https://yoomoney.ru/page?id=525218). По умолчанию этот блок отсутствует. Блок появляется, если сейчас или когда-либо ранее были зачисления в очереди, задолженности, блокировки средств.
 
@@ -69,9 +69,9 @@ Defined in: [api.types.ts:79](https://github.com/AlexXanderGrib/yoomoney-sdk/blo
 
 ##### cards\_linked?
 
-> `optional` **cards\_linked**: `AccountLinkedCard`[]
+> `optional` **cards\_linked?**: `AccountLinkedCard`[]
 
-Defined in: [api.types.ts:88](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L88)
+Defined in: [src/api.types.ts:88](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L88)
 
 Информация о привязанных банковских картах.
 
@@ -83,7 +83,7 @@ Defined in: [api.types.ts:88](https://github.com/AlexXanderGrib/yoomoney-sdk/blo
 
 > **currency**: `"643"`
 
-Defined in: [api.types.ts:58](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L58)
+Defined in: [src/api.types.ts:58](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L58)
 
 Код валюты счета пользователя. Всегда `643` (рубль РФ по стандарту ISO 4217).
 
@@ -93,11 +93,11 @@ Defined in: [api.types.ts:58](https://github.com/AlexXanderGrib/yoomoney-sdk/blo
 
 > **IncomingTransferAcceptParameters** = `object`
 
-Defined in: [api.types.ts:549](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L549)
+Defined in: [src/api.types.ts:549](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L549)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
@@ -105,15 +105,15 @@ Defined in: [api.types.ts:549](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **operation\_id**: `string`
 
-Defined in: [api.types.ts:553](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L553)
+Defined in: [src/api.types.ts:553](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L553)
 
 Идентификатор операции, значение параметра `operation_id` ответа метода [operation-history](https://yoomoney.ru/docs/wallet/user-account/operation-history).
 
 ##### protection\_code?
 
-> `optional` **protection\_code**: `string`
+> `optional` **protection\_code?**: `string`
 
-Defined in: [api.types.ts:557](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L557)
+Defined in: [src/api.types.ts:557](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L557)
 
 Код протекции. Строка из 4-х десятичных цифр. Указывается для входящего перевода, защищенного кодом протекции. Для переводов до востребования отсутствует.
 
@@ -123,19 +123,19 @@ Defined in: [api.types.ts:557](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **IncomingTransferAcceptResponse** = `BaseApiErrors` & `object`
 
-Defined in: [api.types.ts:561](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L561)
+Defined in: [src/api.types.ts:561](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L561)
 
 #### Type Declaration
 
 ##### ext\_action\_uri?
 
-> `optional` **ext\_action\_uri**: `string`
+> `optional` **ext\_action\_uri?**: `string`
 
 Адрес, на который необходимо отправить пользователя для совершения необходимых действий в случае ошибки ext_action_required.
 
 ##### protection\_code\_attempts\_available?
 
-> `optional` **protection\_code\_attempts\_available**: `number`
+> `optional` **protection\_code\_attempts\_available?**: `number`
 
 Количество оставшихся попыток принять входящий перевод защищенный кодом протекции. Присутствует только при неверно введенном коде протекции.
 
@@ -145,11 +145,11 @@ Defined in: [api.types.ts:561](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **IncomingTransferRejectParameters** = `object`
 
-Defined in: [api.types.ts:574](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L574)
+Defined in: [src/api.types.ts:574](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L574)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
@@ -157,7 +157,7 @@ Defined in: [api.types.ts:574](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **operation\_id**: `string`
 
-Defined in: [api.types.ts:578](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L578)
+Defined in: [src/api.types.ts:578](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L578)
 
 Идентификатор операции, значение параметра `operation_id` ответа метода [operation-history](https://yoomoney.ru/docs/wallet/user-account/operation-history).
 
@@ -167,7 +167,7 @@ Defined in: [api.types.ts:578](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **IncomingTransferRejectResponse** = `BaseApiErrors` & `Record`\<`string`, `any`\>
 
-Defined in: [api.types.ts:582](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L582)
+Defined in: [src/api.types.ts:582](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L582)
 
 ***
 
@@ -175,11 +175,11 @@ Defined in: [api.types.ts:582](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **Operation** = `object`
 
-Defined in: [api.types.ts:157](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L157)
+Defined in: [src/api.types.ts:157](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L157)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
@@ -187,39 +187,43 @@ Defined in: [api.types.ts:157](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **amount**: `number`
 
-Defined in: [api.types.ts:229](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L229)
+Defined in: [src/api.types.ts:229](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L229)
 
 Сумма операции.
 
 ##### amount\_due?
 
-> `optional` **amount\_due**: `number`
+> `optional` **amount\_due?**: `number`
 
-Defined in: [api.types.ts:237](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L237)
+Defined in: [src/api.types.ts:237](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L237)
 
 Сумма к получению. Присутствует для исходящих переводов другим пользователям.
 
-##### answer\_datetime?
+##### ~~answer\_datetime?~~
 
-> `optional` **answer\_datetime**: `string`
+> `optional` **answer\_datetime?**: `string`
 
-Defined in: [api.types.ts:221](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L221)
+Defined in: [src/api.types.ts:221](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L221)
 
-Дата и время приема или отмены перевода, защищенного кодом протекции. Присутствует для входящих и исходящих переводов, защищенных кодом протекции. Если перевод еще не принят или не отвергнут получателем, поле отсутствует.
+###### Deprecated
 
-##### codepro?
+Только для старых переводов с кодом протекции.
 
-> `optional` **codepro**: `boolean`
+##### ~~codepro?~~
 
-Defined in: [api.types.ts:209](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L209)
+> `optional` **codepro?**: `boolean`
 
-Перевод защищен кодом протекции. Присутствует для переводов другим пользователям.
+Defined in: [src/api.types.ts:209](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L209)
+
+###### Deprecated
+
+Только для старых переводов с кодом протекции.
 
 ##### comment?
 
-> `optional` **comment**: `string`
+> `optional` **comment?**: `string`
 
-Defined in: [api.types.ts:205](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L205)
+Defined in: [src/api.types.ts:205](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L205)
 
 Комментарий к переводу или пополнению. Присутствует в истории отправителя перевода или получателя пополнения.
 
@@ -227,23 +231,23 @@ Defined in: [api.types.ts:205](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **datetime**: `string`
 
-Defined in: [api.types.ts:241](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L241)
+Defined in: [src/api.types.ts:241](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L241)
 
 Дата и время совершения операции.
 
 ##### details?
 
-> `optional` **details**: `string`
+> `optional` **details?**: `string`
 
-Defined in: [api.types.ts:253](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L253)
+Defined in: [src/api.types.ts:253](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L253)
 
 Детальное описание платежа. Строка произвольного формата, может содержать любые символы и переводы строк. Необязательный параметр.
 
-##### digital\_goods
+##### digital\_goods?
 
-> **digital\_goods**: `DigitalGoodsDescription`
+> `optional` **digital\_goods?**: `DigitalGoodsDescription`
 
-Defined in: [api.types.ts:245](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L245)
+Defined in: [src/api.types.ts:245](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L245)
 
 Данные о цифровом товаре (пин-коды и бонусы игр, iTunes, Xbox, etc.) Поле присутствует при успешном платеже в магазины цифровых товаров. Описание формата
 
@@ -251,41 +255,43 @@ Defined in: [api.types.ts:245](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **direction**: `"in"` \| `"out"`
 
-Defined in: [api.types.ts:178](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L178)
+Defined in: [src/api.types.ts:178](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L178)
 
 Направление движения средств. Может принимать значения:
 - `in` (приход);
 - `out` (расход).
 
-##### expires?
+##### ~~expires?~~
 
-> `optional` **expires**: `string`
+> `optional` **expires?**: `string`
 
-Defined in: [api.types.ts:217](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L217)
+Defined in: [src/api.types.ts:217](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L217)
 
-Дата и время истечения срока действия кода протекции. Присутствует для входящих и исходящих переводов (от/другим) пользователям, защищенных кодом протекции.
+###### Deprecated
+
+Только для старых переводов с кодом протекции.
 
 ##### fee?
 
-> `optional` **fee**: `number`
+> `optional` **fee?**: `number`
 
-Defined in: [api.types.ts:233](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L233)
+Defined in: [src/api.types.ts:233](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L233)
 
 Сумма комиссии. Присутствует для исходящих переводов другим пользователям.
 
-##### label
+##### label?
 
-> **label**: `string`
+> `optional` **label?**: `string`
 
-Defined in: [api.types.ts:183](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L183)
+Defined in: [src/api.types.ts:183](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L183)
 
 Метка платежа. Присутствует для входящих и исходящих переводов другим пользователям ЮMoney, у которых был указан параметр `label` вызова [request-payment](https://yoomoney.ru/docs/wallet/process-payments/request-payment#request-transfer-label).
 
 ##### message?
 
-> `optional` **message**: `string`
+> `optional` **message?**: `string`
 
-Defined in: [api.types.ts:201](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L201)
+Defined in: [src/api.types.ts:201](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L201)
 
 Сообщение получателю перевода. Присутствует для переводов другим пользователям.
 
@@ -293,39 +299,41 @@ Defined in: [api.types.ts:201](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **operation\_id**: `string`
 
-Defined in: [api.types.ts:161](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L161)
+Defined in: [src/api.types.ts:161](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L161)
 
 Идентификатор операции.
 
 ##### pattern\_id?
 
-> `optional` **pattern\_id**: `string`
+> `optional` **pattern\_id?**: `string`
 
-Defined in: [api.types.ts:172](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L172)
+Defined in: [src/api.types.ts:172](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L172)
 
 Идентификатор шаблона, по которому совершен платеж. Присутствует только для платежей.
 
-##### protection\_code?
+##### ~~protection\_code?~~
 
-> `optional` **protection\_code**: `string`
+> `optional` **protection\_code?**: `string`
 
-Defined in: [api.types.ts:213](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L213)
+Defined in: [src/api.types.ts:213](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L213)
 
-Код протекции. Присутствует для исходящих переводов, защищенных кодом протекции.
+###### Deprecated
+
+Только для старых переводов с кодом протекции.
 
 ##### recipient?
 
-> `optional` **recipient**: `string`
+> `optional` **recipient?**: `string`
 
-Defined in: [api.types.ts:188](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L188)
+Defined in: [src/api.types.ts:188](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L188)
 
 Идентификатор получателя перевода. Присутствует для исходящих переводов другим пользователям.
 
 ##### recipient\_type?
 
-> `optional` **recipient\_type**: `"account"` \| `"phone"` \| `"email"`
+> `optional` **recipient\_type?**: `"account"` \| `"phone"` \| `"email"`
 
-Defined in: [api.types.ts:197](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L197)
+Defined in: [src/api.types.ts:197](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L197)
 
 Тип идентификатора получателя перевода. Возможные значения:
 - `account` — номер счета получателя в сервисе ЮMoney;
@@ -336,9 +344,9 @@ Defined in: [api.types.ts:197](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 ##### sender?
 
-> `optional` **sender**: `string`
+> `optional` **sender?**: `string`
 
-Defined in: [api.types.ts:225](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L225)
+Defined in: [src/api.types.ts:225](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L225)
 
 Номер счета отправителя перевода. Присутствует для входящих переводов от других пользователей.
 
@@ -346,7 +354,7 @@ Defined in: [api.types.ts:225](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **status**: `"success"` \| `"refused"` \| `"in_progress"`
 
-Defined in: [api.types.ts:168](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L168)
+Defined in: [src/api.types.ts:168](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L168)
 
 Статус платежа (перевода). Может принимать следующие значения:
 - `success` — платеж завершен успешно;
@@ -357,7 +365,7 @@ Defined in: [api.types.ts:168](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **title**: `string`
 
-Defined in: [api.types.ts:249](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L249)
+Defined in: [src/api.types.ts:249](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L249)
 
 Краткое описание операции (название магазина или источник пополнения).
 
@@ -365,14 +373,14 @@ Defined in: [api.types.ts:249](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **type**: `"payment-shop"` \| `"outgoing-transfer"` \| `"deposition"` \| `"incoming-transfer"` \| `"incoming-transfer-protected"`
 
-Defined in: [api.types.ts:262](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L262)
+Defined in: [src/api.types.ts:262](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L262)
 
 Тип операции. Возможные значения:
 - `payment-shop` — исходящий платеж в магазин;
 - `outgoing-transfer` — исходящий P2P-перевод любого типа;
 - `deposition` — зачисление;
-- `incoming-transfer` — входящий перевод или перевод [до востребования](https://yoomoney.ru/page?id=525218);
-- `incoming-transfer-protected` — входящий перевод с [кодом протекции](https://yoomoney.ru/page?id=525218).
+- `incoming-transfer` — входящий перевод.
+Для старых операций сохранено значение `incoming-transfer-protected`.
 
 ***
 
@@ -380,11 +388,11 @@ Defined in: [api.types.ts:262](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **OperationDetailsParameters** = `object`
 
-Defined in: [api.types.ts:278](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L278)
+Defined in: [src/api.types.ts:278](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L278)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
@@ -392,7 +400,7 @@ Defined in: [api.types.ts:278](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **operation\_id**: `string`
 
-Defined in: [api.types.ts:282](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L282)
+Defined in: [src/api.types.ts:282](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L282)
 
 Идентификатор операции. Значение параметра следует указывать как значение параметра `operation_id` ответа метода [operation-history](https://yoomoney.ru/docs/wallet/user-account/operation-history#response) или значение поля `payment_id` ответа метода [process-payment](https://yoomoney.ru/docs/wallet/process-payments/process-payment#response), если запрашивается история счета плательщика.
 
@@ -402,73 +410,72 @@ Defined in: [api.types.ts:282](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **OperationHistoryParameters** = `object`
 
-Defined in: [api.types.ts:93](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L93)
+Defined in: [src/api.types.ts:93](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L93)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
 ##### details?
 
-> `optional` **details**: `boolean`
+> `optional` **details?**: `boolean`
 
-Defined in: [api.types.ts:133](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L133)
+Defined in: [src/api.types.ts:132](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L132)
 
 Показывать подробные детали операции. По умолчанию `false`. Для отображения деталей операции требуется наличие права `operation-details`.
 
 ##### from?
 
-> `optional` **from**: `string`
+> `optional` **from?**: `string`
 
-Defined in: [api.types.ts:113](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L113)
+Defined in: [src/api.types.ts:112](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L112)
 
 Вывести операции от момента времени (операции, равные `from`, или более поздние). Если параметр отсутствует, выводятся все операции.
 
 ##### label?
 
-> `optional` **label**: `string`
+> `optional` **label?**: `string`
 
-Defined in: [api.types.ts:108](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L108)
+Defined in: [src/api.types.ts:107](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L107)
 
 Отбор платежей по значению метки. Выбираются платежи, у которых указано заданное значение параметра `label` вызова [request-payment](https://yoomoney.ru/docs/wallet/process-payments/request-payment).
 
 ##### records?
 
-> `optional` **records**: `number`
+> `optional` **records?**: `number`
 
-Defined in: [api.types.ts:128](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L128)
+Defined in: [src/api.types.ts:127](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L127)
 
 Количество запрашиваемых записей истории операций. Допустимые значения: от 1 до 100, по умолчанию — 30.
 
 ##### start\_record?
 
-> `optional` **start\_record**: `string`
+> `optional` **start\_record?**: `string`
 
-Defined in: [api.types.ts:123](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L123)
+Defined in: [src/api.types.ts:122](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L122)
 
 Если параметр присутствует, то будут отображены операции, начиная с номера `start_record`. Операции нумеруются с 0. [Подробнее про постраничный вывод списка](https://yoomoney.ru/docs/wallet/user-account/operation-history#filtering-logic)
 
 ##### till?
 
-> `optional` **till**: `string`
+> `optional` **till?**: `string`
 
-Defined in: [api.types.ts:118](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L118)
+Defined in: [src/api.types.ts:117](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L117)
 
 Вывести операции до момента времени (операции более ранние, чем `till`). Если параметр отсутствует, выводятся все операции.
 
 ##### type?
 
-> `optional` **type**: `string`
+> `optional` **type?**: `string`
 
-Defined in: [api.types.ts:103](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L103)
+Defined in: [src/api.types.ts:102](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L102)
 
 Перечень типов операций, которые требуется отобразить. Возможные значения:
 
 - `deposition` — пополнение счета (приход);
 - `payment` — платежи со счета (расход);
-- `incoming-transfers-unaccepted` — непринятые входящие P2P-переводы любого типа.
 
 Типы операций перечисляются через пробел. Если параметр отсутствует, выводятся все операции.
 
@@ -478,51 +485,63 @@ Defined in: [api.types.ts:103](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **OperationHistoryResponse** = `object`
 
-Defined in: [api.types.ts:272](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L272)
+Defined in: [src/api.types.ts:272](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L272)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
-##### next\_record
+##### next\_record?
 
-> **next\_record**: `string`
+> `optional` **next\_record?**: `string`
 
-Defined in: [api.types.ts:273](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L273)
+Defined in: [src/api.types.ts:273](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L273)
 
 ##### operations
 
 > **operations**: [`Operation`](#operation)[]
 
-Defined in: [api.types.ts:274](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L274)
+Defined in: [src/api.types.ts:274](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L274)
 
 ***
 
 ### P2PPaymentRequest
 
-> **P2PPaymentRequest** = `Pick`\<[`Operation`](#operation), `"amount"` \| `"amount_due"` \| `"comment"` \| `"message"` \| `"codepro"`\> & `object`
+> **P2PPaymentRequest** = (\{ `amount`: `number`; `amount_due?`: `never`; \} \| \{ `amount?`: `never`; `amount_due`: `number`; \}) & `Pick`\<[`Operation`](#operation), `"comment"` \| `"message"`\> & `object`
 
-Defined in: [api.types.ts:289](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L289)
+Defined in: [src/api.types.ts:289](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L289)
 
 Перевод средств на счета других пользователей
 
 #### Type Declaration
 
-##### expire\_period?
+##### ~~codepro?~~
 
-> `optional` **expire\_period**: `number`
+> `optional` **codepro?**: `boolean`
 
-Число дней, в течении которых:
-- получатель перевода может ввести код протекции и получить перевод на свой счет,
-- получатель перевода до востребования может получить перевод.
+###### Deprecated
 
-Значение параметра должно находиться в интервале от 1 до 365. Необязательный параметр. По умолчанию `1`.
+Переводы с кодом протекции больше не поддерживаются.
+
+##### ~~expire\_period?~~
+
+> `optional` **expire\_period?**: `number`
+
+###### Deprecated
+
+Срок протекции отсутствует в текущем API.
+
+##### identifier\_type?
+
+> `optional` **identifier\_type?**: `"phone"`
+
+Для перевода по номеру телефона в примере ЮMoney указано phone.
 
 ##### label?
 
-> `optional` **label**: `string`
+> `optional` **label?**: `string`
 
 Метка платежа. Необязательный параметр.
 
@@ -540,41 +559,43 @@ Defined in: [api.types.ts:289](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 ***
 
-### PhoneProviderPaymentRequest
+### ~~PhoneProviderPaymentRequest~~
 
 > **PhoneProviderPaymentRequest** = `object`
 
-Defined in: [api.types.ts:322](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L322)
+Defined in: [src/api.types.ts:321](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L321)
 
-Платеж за сотовую связь
+#### Deprecated
+
+Шаблон phone-topup не описан в актуальном справочнике ЮMoney.
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
-##### amount
+##### ~~amount~~
 
 > **amount**: `number`
 
-Defined in: [api.types.ts:338](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L338)
+Defined in: [src/api.types.ts:337](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L337)
 
 Сумма платежа. С этой суммы может быть взята комиссия, размер комиссии зависит от оператора.
 
-##### pattern\_id
+##### ~~pattern\_id~~
 
 > **pattern\_id**: `"phone-topup"`
 
-Defined in: [api.types.ts:326](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L326)
+Defined in: [src/api.types.ts:325](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L325)
 
 Фиксированное значение: `phone-topup`
 
-##### phone-number
+##### ~~phone-number~~
 
 > **phone-number**: `string`
 
-Defined in: [api.types.ts:333](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L333)
+Defined in: [src/api.types.ts:332](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L332)
 
 Номер телефона в формате [ITU-T E.164](http://www.itu.int/rec/T-REC-E.164), полный номер, начиная с 7.
 
@@ -586,43 +607,43 @@ Defined in: [api.types.ts:333](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **ProcessPaymentParameters** = `object`
 
-Defined in: [api.types.ts:440](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L440)
+Defined in: [src/api.types.ts:439](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L439)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
 ##### csc?
 
-> `optional` **csc**: `string`
+> `optional` **csc?**: `string`
 
-Defined in: [api.types.ts:458](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L458)
+Defined in: [src/api.types.ts:457](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L457)
 
 Card Security Code, CVV2/CVC2-код привязанной банковской карты пользователя. Параметр следует указывать только при платеже с привязанной банковской карты.
 
 ##### ext\_auth\_fail\_uri?
 
-> `optional` **ext\_auth\_fail\_uri**: `string`
+> `optional` **ext\_auth\_fail\_uri?**: `string`
 
-Defined in: [api.types.ts:468](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L468)
+Defined in: [src/api.types.ts:467](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L467)
 
 Адрес страницы возврата при отказе в аутентификации платежа банковской картой по 3‑D Secure. Указывается, если приложение поддерживает аутентификацию по 3‑D Secure. Обязательный параметр для такой аутентификации.
 
 ##### ext\_auth\_success\_uri?
 
-> `optional` **ext\_auth\_success\_uri**: `string`
+> `optional` **ext\_auth\_success\_uri?**: `string`
 
-Defined in: [api.types.ts:463](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L463)
+Defined in: [src/api.types.ts:462](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L462)
 
 Адрес страницы возврата при успехе аутентификации платежа банковской картой по 3‑D Secure. Указывается, если приложение поддерживает аутентификацию по 3‑D Secure. Обязательный параметр для такой аутентификации.
 
 ##### money\_source?
 
-> `optional` **money\_source**: `string`
+> `optional` **money\_source?**: `string`
 
-Defined in: [api.types.ts:453](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L453)
+Defined in: [src/api.types.ts:452](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L452)
 
 Запрашиваемый метод проведения платежа:
 - `wallet` — со счета пользователя
@@ -634,7 +655,7 @@ Defined in: [api.types.ts:453](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **request\_id**: `string`
 
-Defined in: [api.types.ts:444](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L444)
+Defined in: [src/api.types.ts:443](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L443)
 
 Идентификатор запроса, полученный из ответа метода [request-payment](https://yoomoney.ru/docs/wallet/process-payments/request-payment#response).
 
@@ -644,43 +665,43 @@ Defined in: [api.types.ts:444](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **ProcessPaymentResponse** = `object`
 
-Defined in: [api.types.ts:473](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L473)
+Defined in: [src/api.types.ts:472](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L472)
 
 #### Indexable
 
-\[`key`: `string`\]: `any`
+> \[`key`: `string`\]: `any`
 
 #### Properties
 
 ##### account\_unblock\_uri?
 
-> `optional` **account\_unblock\_uri**: `string`
+> `optional` **account\_unblock\_uri?**: `string`
 
-Defined in: [api.types.ts:526](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L526)
+Defined in: [src/api.types.ts:526](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L526)
 
 Адрес, на который необходимо отправить пользователя для разблокировки счета. Поле присутствует в случае ошибки `account_blocked`.
 
 ##### acs\_params?
 
-> `optional` **acs\_params**: `Record`\<`string`, `string`\>
+> `optional` **acs\_params?**: `Record`\<`string`, `string`\>
 
-Defined in: [api.types.ts:535](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L535)
+Defined in: [src/api.types.ts:535](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L535)
 
 Параметры аутентификации карты по 3‑D Secure в формате коллекции «имя-значение». Поле присутствует, если для завершения транзакции с использованием банковской карты требуется аутентификация по 3‑D Secure.
 
 ##### acs\_uri?
 
-> `optional` **acs\_uri**: `string`
+> `optional` **acs\_uri?**: `string`
 
-Defined in: [api.types.ts:531](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L531)
+Defined in: [src/api.types.ts:531](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L531)
 
 Адрес страницы аутентификации банковской карты по 3‑D Secure на стороне банка-эмитента. Поле присутствует, если для завершения транзакции с использованием банковской карты требуется аутентификация по 3‑D Secure.
 
 ##### balance?
 
-> `optional` **balance**: `number`
+> `optional` **balance?**: `number`
 
-Defined in: [api.types.ts:501](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L501)
+Defined in: [src/api.types.ts:501](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L501)
 
 Текущий баланс счета пользователя. Присутствует при выполнении следующих условий:
 - метод выполнен успешно;
@@ -688,25 +709,25 @@ Defined in: [api.types.ts:501](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 ##### credit\_amount?
 
-> `optional` **credit\_amount**: `number`
+> `optional` **credit\_amount?**: `number`
 
-Defined in: [api.types.ts:521](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L521)
+Defined in: [src/api.types.ts:521](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L521)
 
 Сумма, поступившая на счет получателя. Присутствует при успешном переводе средств на счет другого пользователя ЮMoney.
 
 ##### digital\_goods?
 
-> `optional` **digital\_goods**: `DigitalGoodsDescription`
+> `optional` **digital\_goods?**: `DigitalGoodsDescription`
 
-Defined in: [api.types.ts:545](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L545)
+Defined in: [src/api.types.ts:545](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L545)
 
 Данные о цифровом товаре (пин-коды и бонусы игр, iTunes, Xbox etc). Поле присутствует при успешном платеже в магазины цифровых товаров.
 
 ##### error?
 
-> `optional` **error**: `string`
+> `optional` **error?**: `string`
 
-Defined in: [api.types.ts:489](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L489)
+Defined in: [src/api.types.ts:489](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L489)
 
 [Код ошибки](https://yoomoney.ru/docs/wallet/process-payments/request-payment#errors) при проведении платежа (пояснение к полю `status`). Присутствует только при ошибках.
 
@@ -714,49 +735,49 @@ Defined in: [api.types.ts:489](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 ##### invoice\_id?
 
-> `optional` **invoice\_id**: `string`
+> `optional` **invoice\_id?**: `string`
 
-Defined in: [api.types.ts:506](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L506)
+Defined in: [src/api.types.ts:506](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L506)
 
 Номер транзакции магазина в ЮMoney. Присутствует при успешном выполнении платежа в магазин.
 
 ##### next\_retry?
 
-> `optional` **next\_retry**: `number`
+> `optional` **next\_retry?**: `number`
 
-Defined in: [api.types.ts:540](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L540)
+Defined in: [src/api.types.ts:540](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L540)
 
 Рекомендуемое время, спустя которое следует повторить запрос, в миллисекундах. Поле присутствует при `status=in_progress`.
 
 ##### payee?
 
-> `optional` **payee**: `string`
+> `optional` **payee?**: `string`
 
-Defined in: [api.types.ts:516](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L516)
+Defined in: [src/api.types.ts:516](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L516)
 
 Номер счета получателя. Присутствует при успешном переводе средств на счет другого пользователя ЮMoney.
 
 ##### payer?
 
-> `optional` **payer**: `string`
+> `optional` **payer?**: `string`
 
-Defined in: [api.types.ts:511](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L511)
+Defined in: [src/api.types.ts:511](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L511)
 
 Номер счета плательщика. Присутствует при успешном переводе средств на счет другого пользователя ЮMoney.
 
-##### payment\_id
+##### payment\_id?
 
-> **payment\_id**: `string`
+> `optional` **payment\_id?**: `string`
 
-Defined in: [api.types.ts:494](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L494)
+Defined in: [src/api.types.ts:494](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L494)
 
 Идентификатор проведенного платежа. Присутствует только при успешном выполнении метода. Этот параметр соответствует параметру `operation_id` в методах [operation-history](https://yoomoney.ru/docs/wallet/user-account/operation-history) и [operation-details](https://yoomoney.ru/docs/wallet/user-account/operation-details) истории плательщика.
 
 ##### status
 
-> **status**: `"success"` \| `"refused"` \| `"in_progress"` \| `"ext_auth_required"` \| `"*"`
+> **status**: `"success"` \| `"refused"` \| `"in_progress"` \| `"ext_auth_required"` \| `string` & `object`
 
-Defined in: [api.types.ts:482](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L482)
+Defined in: [src/api.types.ts:481](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L481)
 
 Код результата выполнения операции. Возможные значения:
 - `success` — успешное выполнение (платеж проведен). Это конечное состояние платежа.
@@ -771,15 +792,15 @@ Defined in: [api.types.ts:482](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **RequestPaymentMoneySource** = `object`
 
-Defined in: [api.types.ts:346](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L346)
+Defined in: [src/api.types.ts:345](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L345)
 
 #### Properties
 
-##### cards
+##### cards?
 
-> **cards**: `object`
+> `optional` **cards?**: `object`
 
-Defined in: [api.types.ts:353](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L353)
+Defined in: [src/api.types.ts:352](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L352)
 
 ###### allowed
 
@@ -787,21 +808,21 @@ Defined in: [api.types.ts:353](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 Признак того, что данный метод платежа разрешен пользователем.
 
-###### csc\_required
+###### csc\_required?
 
-> **csc\_required**: `boolean`
+> `optional` **csc\_required?**: `boolean`
 
 Признак необходимости требования CVV2/CVC2 кода для авторизации оплаты по банковской карте.
 
-###### items
+###### items?
 
-> **items**: `AccountLinkedCard` & `object`[]
+> `optional` **items?**: (`Partial`\<`AccountLinkedCard`\> & `object`)[]
 
-##### wallet
+##### wallet?
 
-> **wallet**: `object`
+> `optional` **wallet?**: `object`
 
-Defined in: [api.types.ts:347](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L347)
+Defined in: [src/api.types.ts:346](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L346)
 
 ###### allowed
 
@@ -815,7 +836,7 @@ Defined in: [api.types.ts:347](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **RequestPaymentParameters** = [`P2PPaymentRequest`](#p2ppaymentrequest) \| [`PhoneProviderPaymentRequest`](#phoneproviderpaymentrequest) \| \{\[`key`: `string`\]: `string`; `pattern_id`: `string`; \}
 
-Defined in: [api.types.ts:341](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L341)
+Defined in: [src/api.types.ts:340](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L340)
 
 ***
 
@@ -823,19 +844,19 @@ Defined in: [api.types.ts:341](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 > **RequestPaymentResponse** = `BaseApiErrors` & `object`
 
-Defined in: [api.types.ts:387](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.types.ts#L387)
+Defined in: [src/api.types.ts:386](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.types.ts#L386)
 
 #### Type Declaration
 
 ##### account\_unblock\_uri?
 
-> `optional` **account\_unblock\_uri**: `string`
+> `optional` **account\_unblock\_uri?**: `string`
 
 Адрес, на который необходимо отправить пользователя для разблокировки счета. Поле присутствует в случае ошибки `account_blocked`.
 
 ##### balance?
 
-> `optional` **balance**: `number`
+> `optional` **balance?**: `number`
 
 Текущий баланс счета пользователя. Присутствует при выполнении следующих условий:
 - метод выполнен успешно;
@@ -849,7 +870,7 @@ Defined in: [api.types.ts:387](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 ##### ext\_action\_uri?
 
-> `optional` **ext\_action\_uri**: `string`
+> `optional` **ext\_action\_uri?**: `string`
 
 Адрес, на который необходимо отправить пользователя для совершения необходимых действий в случае ошибки `ext_action_required`.
 
@@ -859,24 +880,26 @@ Defined in: [api.types.ts:387](https://github.com/AlexXanderGrib/yoomoney-sdk/bl
 
 Доступные для приложения методы проведения платежа, [см. Доступные методы платежа](https://yoomoney.ru/docs/wallet/process-payments/request-payment#response-payment-methods). Присутствует только при успешном выполнении метода.
 
-##### protection\_code?
+##### ~~protection\_code?~~
 
-> `optional` **protection\_code**: `string`
+> `optional` **protection\_code?**: `string`
 
-Код протекции для данного перевода. Параметр присутствует, если был указан входной параметр `codepro=true`. Строка из 4-х десятичных цифр, может включать в себя ведущие нули. Параметр должен обрабатываться как строка.
+###### Deprecated
 
-##### recipient\_account\_status
+Только для старых переводов с кодом протекции.
 
-> **recipient\_account\_status**: [`AccountInfoResponse`](#accountinforesponse)\[`"account_status"`\]
+##### recipient\_account\_status?
+
+> `optional` **recipient\_account\_status?**: [`AccountInfoResponse`](#accountinforesponse)\[`"account_status"`\]
 
 Статус пользователя. Возможные значения:
 - `anonymous` — анонимный счет;
 - `named` — именной счет;
 - `identified` — идентифицированный счет
 
-##### recipient\_account\_type
+##### recipient\_account\_type?
 
-> **recipient\_account\_type**: [`AccountInfoResponse`](#accountinforesponse)\[`"account_type"`\]
+> `optional` **recipient\_account\_type?**: [`AccountInfoResponse`](#accountinforesponse)\[`"account_type"`\]
 
 [Тип счета получателя](https://yoomoney.ru/docs/wallet/process-payments/request-payment#response-recipient). Параметр присутствует при успешном выполнении метода в случае перевода средств на счет в ЮMoney другого пользователя.
 

@@ -1,8 +1,8 @@
-const inquirer = require("inquirer").default;
-const express = require("express");
-const untun = require("untun");
-const { API, Auth, AuthScope } = require("..");
-const { createServer } = require("http");
+import inquirer from "inquirer";
+import express from "express";
+import { startTunnel } from "untun";
+import { Auth, AuthScope } from "yoomoney-sdk";
+import { createServer } from "node:http";
 
 const _ = console.log.bind(console);
 
@@ -19,13 +19,13 @@ async function run() {
    * @type {number}
    */
   const port = await new Promise((resolve) => {
-    server.listen(0, () => {
+    server.listen(0, "127.0.0.1", () => {
       resolve(server.address().port);
     });
   });
 
   const redirectListener = "/ym";
-  const tunnel = await untun.startTunnel({ port });
+  const tunnel = await startTunnel({ port, hostname: "127.0.0.1" });
   const url = await tunnel.getURL();
   const redirectUrl = new URL(redirectListener, url).toString();
 
@@ -35,7 +35,7 @@ async function run() {
   const { has_app } = await inquirer.prompt({
     name: "has_app",
     message: "У вас уже есть приложение?",
-    type: "list",
+    type: "select",
     choices: [
       { name: "Да", value: "yes" },
       { name: "Нет", value: "no" }
@@ -98,7 +98,7 @@ async function run() {
     {
       name: "clientSecret",
       message: "OAuth2 client_secret",
-      type: "input",
+      type: "password",
       validate(value) {
         return /^[A-F\d]{128}$/.test(value);
       }
@@ -107,33 +107,21 @@ async function run() {
 
   console.clear();
 
-  const auth = new Auth(clientId, redirectUrl, clientSecret);
+  const auth = new Auth({ clientId, redirectUrl, clientSecret });
 
-  app.all(redirectListener, async (req, res) => {
-    const query = req.query;
-
-    const fail = (error) => {
-      console.error(error);
-      return res.status(500).json({ ok: false, error: error.toString() });
-    };
-
-    if (query.error) {
-      return fail(`Ошибка авторизации: ${query.error}`);
-    }
-
-    if (!query.code) {
-      return fail(`Ошибка авторизации: Не получен код`);
+  app.get(redirectListener, async (req, res) => {
+    res.set({ "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" });
+    const { code, error } = req.query;
+    if (error || typeof code !== "string" || !code) {
+      return res.status(400).send("Авторизация не завершена.");
     }
 
     try {
-      const code = query.code;
-      console.log("Получен код подтверждения:", code);
-      const token = await auth.exchangeCode2Token(query.code);
-
-      console.log("\n\n", "Получен токен:", token, "\n\n");
-      return res.status(200).json({ ok: true, token });
-    } catch (error) {
-      return fail(error);
+      const token = await auth.exchangeCode2Token(code);
+      console.log("Ваш токен (сохраните его в безопасном месте):", token);
+      return res.send("Токен получен. Вернитесь в терминал.");
+    } catch {
+      return res.status(502).send("Не удалось обменять код на токен.");
     }
   });
 
@@ -168,7 +156,7 @@ async function run() {
         when: actions.includes("select"),
         type: "checkbox",
         message: "Выберите права токена",
-        choices: Object.values(AuthScope)
+        choices: Object.values(AuthScope).filter(scope => scope !== AuthScope.IncomingTransfers)
       },
       {
         name: "addedScope",
@@ -207,7 +195,7 @@ async function run() {
 
     const { action } = await inquirer.prompt({
       name: "action",
-      type: "list",
+      type: "select",
       message: "Ожидание токена. Выберите действие",
       choices: [
         { name: "Получить новый токен", value: "new" },

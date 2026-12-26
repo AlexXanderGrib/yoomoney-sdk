@@ -1,25 +1,37 @@
 name: Publish Package to npmjs
+
 on:
   release:
-    types: [created]
+    types: [published]
+
+permissions: {}
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
+  test:
     permissions:
       contents: read
+    uses: ./.github/workflows/test.yml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
       id-token: write
+
     steps:
-      - uses: actions/checkout@v3
-      # Setup .npmrc file to publish to npm
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: "20.x"
-          registry-url: "https://registry.npmjs.org"
-      - run: npm ci
-      - run: npm test
-        env:
-          YOOMONEY_TOKEN: ${{ secrets.YOOMONEY_TOKEN }}
-          YOOMONEY_WALLET: ${{ secrets.YOOMONEY_WALLET }}
-      - run: npm publish --provenance --access public
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}
+
+      - name: Publish the tested tarball
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: npm publish "$RUNNER_TEMP"/yoomoney-sdk-*.tgz --ignore-scripts --provenance --access public --tag "$NPM_DIST_TAG"

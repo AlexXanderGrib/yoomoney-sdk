@@ -2,7 +2,7 @@
 
 ***
 
-[YooMoney SDK](modules.md) / notifications
+[YooMoney SDK](README.md) / notifications
 
 # notifications
 
@@ -10,13 +10,13 @@
 
 ### NotificationChecker
 
-Defined in: [notifications.ts:181](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L181)
+Defined in: [src/notifications.ts:118](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L118)
 
-Класс, который реализует [механизм проверки уведомлений от YooMoney](https://yoomoney.ru/docs/wallet/using-api/notification-p2p-incoming#security)
+Класс, который реализует [механизм проверки уведомлений от YooMoney](https://yoomoney.ru/docs/payment-buttons/using-api/notifications)
 
 #### See
 
-[механизма](https://yoomoney.ru/docs/wallet/using-api/notification-p2p-incoming#security|Описание)
+[механизма](https://yoomoney.ru/docs/payment-buttons/using-api/notifications|Описание)
 
 #### Constructors
 
@@ -24,7 +24,7 @@ Defined in: [notifications.ts:181](https://github.com/AlexXanderGrib/yoomoney-sd
 
 > **new NotificationChecker**(`secret`): [`NotificationChecker`](#notificationchecker)
 
-Defined in: [notifications.ts:186](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L186)
+Defined in: [src/notifications.ts:123](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L123)
 
 Creates an instance of NotificationChecker.
 
@@ -40,23 +40,13 @@ Creates an instance of NotificationChecker.
 
 [`NotificationChecker`](#notificationchecker)
 
-#### Properties
-
-##### secret
-
-> `private` `readonly` **secret**: `string`
-
-Defined in: [notifications.ts:186](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L186)
-
-Секретное слово
-
 #### Methods
 
 ##### check()
 
-> **check**(`notification`): [`NotificationDTO`](#notificationdto)
+> **check**(`notification`): `Promise`\<[`NotificationDTO`](#notificationdto)\>
 
-Defined in: [notifications.ts:195](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L195)
+Defined in: [src/notifications.ts:131](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L131)
 
 Проверяет полученное уведомление и возвращает типизированную версию
 
@@ -64,86 +54,68 @@ Defined in: [notifications.ts:195](https://github.com/AlexXanderGrib/yoomoney-sd
 
 ###### notification
 
-`Record`\<keyof [`NotificationDTO`](#notificationdto), `string`\>
+`Record`\<`string`, `string`\> \| `URLSearchParams`
 
-Объект уведомления
+Поля формы или URLSearchParams из тела запроса.
 
 ###### Returns
 
-[`NotificationDTO`](#notificationdto)
+`Promise`\<[`NotificationDTO`](#notificationdto)\>
 
 ###### Throws
 
-Если хеш уведомления не совпадает
+Если подпись или параметры уведомления некорректны
 
 ##### ~~middleware()~~
 
-> **middleware**(`options?`, `actualHandler?`): `RequestHandler`
+> **middleware**(`options?`, `actualHandler?`): (`request`, `response`, `next`) => `Promise`\<`unknown`\>
 
-Defined in: [notifications.ts:269](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L269)
+Defined in: [src/notifications.ts:230](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L230)
 
-Упрощает интеграцию с `express`
+Проверяет подпись и записывает результат в `req.body`.
 
 ###### Parameters
 
 ###### options?
 
-Параметры обработки запроса
+При `memo: true` (по умолчанию) копии с той же подписью
+ждут окончания первого запроса. После HTTP 200 этот экземпляр middleware
+пропускает повторную обработку. При ошибке возможна повторная доставка.
+Для постоянной защиты сохраняйте `operation_id` вместе с заказом.
 
 ###### memo?
 
 `boolean`
 
-Флаг для включения/отключения пропуска повторяющихся запросов, если один из них был успешно обработан
-
 ###### actualHandler?
 
-`RequestHandler`\<`Record`\<`string`, `string`\>, `any`, [`NotificationDTO`](#notificationdto)\> = `...`
+(`request`, `response`, `next`) => `unknown`
+
+Обработчик проверенного уведомления.
 
 ###### Returns
 
-`RequestHandler`
-
-##### Пример:
-**В начале файла**
-```js
-const nc = new YMNotificationChecker(process.env.YM_SECRET);
-
-```
-*`Вариант 1 - Классический`*
-
-```js
-app.post('/webhook/yoomoney', nc.middleware(), (req, res) => {
- req.body // Это `NotificationDTO`
-})
-```
-
-*`Вариант 2 - Если нужны подсказки типов`*
-
-```js
-app.post('/webhook/yoomoney', nc.middleware({}, (req, res) => {
- req.body // Это `NotificationDTO`
-}))
-```
-
- **Обработка ошибок**
-```js
-app.use((error, request, response, next) => {
- console.log(error); // [YMNotificationError: Notification hash mismatch]
-})
-```
+(`request`, `response`, `next`) => `Promise`\<`unknown`\>
 
 ###### Deprecated
 
-**Экспресс морально устарел - вызывайте [check](#check) самостоятельно**
+Для новых интеграций можно вызвать [check](#check) напрямую.
 
-- Это middleware кидает ошибки, позаботьтесь об их обработке
+###### Example
+
+```js
+const checker = new NotificationChecker(process.env.YOOMONEY_SECRET);
+app.post("/notify", checker.middleware({}, (req, res) => {
+  console.log(req.body.operation_id);
+  res.sendStatus(200);
+}));
+```
 
 ***
 
 ### YMNotificationError
 
-Defined in: [notifications.ts:140](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L140)
+Defined in: [src/notifications.ts:70](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L70)
 
 Ошибка проверки уведомления от YooMoney
 
@@ -157,7 +129,7 @@ Defined in: [notifications.ts:140](https://github.com/AlexXanderGrib/yoomoney-sd
 
 > **new YMNotificationError**(`message`): [`YMNotificationError`](#ymnotificationerror)
 
-Defined in: [notifications.ts:141](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L141)
+Defined in: [src/notifications.ts:71](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L71)
 
 ###### Parameters
 
@@ -173,13 +145,195 @@ Defined in: [notifications.ts:141](https://github.com/AlexXanderGrib/yoomoney-sd
 
 `Error.constructor`
 
+#### Properties
+
+##### cause?
+
+> `optional` **cause?**: `unknown`
+
+Defined in: [node\_modules/typescript/lib/lib.es2022.error.d.ts:24](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es2022.error.d.ts#L24)
+
+###### Inherited from
+
+`Error.cause`
+
+##### message
+
+> **message**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1075](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1075)
+
+###### Inherited from
+
+`Error.message`
+
+##### name
+
+> **name**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1074](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1074)
+
+###### Inherited from
+
+`Error.name`
+
+##### stack?
+
+> `optional` **stack?**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1076](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1076)
+
+###### Inherited from
+
+`Error.stack`
+
+##### stackTraceLimit
+
+> `static` **stackTraceLimit**: `number`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:68](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L68)
+
+The `Error.stackTraceLimit` property specifies the number of stack frames
+collected by a stack trace (whether generated by `new Error().stack` or
+`Error.captureStackTrace(obj)`).
+
+The default value is `10` but may be set to any valid JavaScript number. Changes
+will affect any stack trace captured _after_ the value has been changed.
+
+If set to a non-number value, or set to a negative number, stack traces will
+not capture any frames.
+
+###### Inherited from
+
+`Error.stackTraceLimit`
+
+#### Methods
+
+##### captureStackTrace()
+
+> `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L52)
+
+Creates a `.stack` property on `targetObject`, which when accessed returns
+a string representing the location in the code at which
+`Error.captureStackTrace()` was called.
+
+```js
+const myObject = {};
+Error.captureStackTrace(myObject);
+myObject.stack;  // Similar to `new Error().stack`
+```
+
+The first line of the trace will be prefixed with
+`${myObject.name}: ${myObject.message}`.
+
+The optional `constructorOpt` argument accepts a function. If given, all frames
+above `constructorOpt`, including `constructorOpt`, will be omitted from the
+generated stack trace.
+
+The `constructorOpt` argument is useful for hiding implementation
+details of error generation from the user. For instance:
+
+```js
+function a() {
+  b();
+}
+
+function b() {
+  c();
+}
+
+function c() {
+  // Create an error without stack trace to avoid calculating the stack trace twice.
+  const { stackTraceLimit } = Error;
+  Error.stackTraceLimit = 0;
+  const error = new Error();
+  Error.stackTraceLimit = stackTraceLimit;
+
+  // Capture the stack trace above function b
+  Error.captureStackTrace(error, b); // Neither function c, nor b is included in the stack trace
+  throw error;
+}
+
+a();
+```
+
+###### Parameters
+
+###### targetObject
+
+`object`
+
+###### constructorOpt?
+
+`Function`
+
+###### Returns
+
+`void`
+
+###### Inherited from
+
+`Error.captureStackTrace`
+
+##### isError()
+
+> `static` **isError**(`error`): `error is Error`
+
+Defined in: [node\_modules/typescript/lib/lib.esnext.error.d.ts:21](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.esnext.error.d.ts#L21)
+
+Indicates whether the argument provided is a built-in Error instance or not.
+
+###### Parameters
+
+###### error
+
+`unknown`
+
+###### Returns
+
+`error is Error`
+
+###### Inherited from
+
+`Error.isError`
+
+##### prepareStackTrace()
+
+> `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:56](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L56)
+
+###### Parameters
+
+###### err
+
+`Error`
+
+###### stackTraces
+
+`CallSite`[]
+
+###### Returns
+
+`any`
+
+###### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+###### Inherited from
+
+`Error.prepareStackTrace`
+
 ## Type Aliases
 
 ### NotificationDTO
 
 > **NotificationDTO** = `object`
 
-Defined in: [notifications.ts:5](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L5)
+Defined in: [src/notifications.ts:1](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L1)
 
 #### Properties
 
@@ -187,39 +341,27 @@ Defined in: [notifications.ts:5](https://github.com/AlexXanderGrib/yoomoney-sdk/
 
 > **amount**: `number`
 
-Defined in: [notifications.ts:17](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L17)
+Defined in: [src/notifications.ts:13](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L13)
 
 Сумма, которая зачислена на счет получателя.
 
-##### ~~building?~~
+##### building?
 
-> `optional` **building**: `string`
+> `optional` **building?**: `string`
 
-Defined in: [notifications.ts:113](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L113)
+Defined in: [src/notifications.ts:61](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L61)
 
-Дом.
+##### city?
 
-###### Deprecated
+> `optional` **city?**: `string`
 
-**Больше не предоставляется ЮMoney**
-
-##### ~~city?~~
-
-> `optional` **city**: `string`
-
-Defined in: [notifications.ts:99](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L99)
-
-Город.
-
-###### Deprecated
-
-**Больше не предоставляется ЮMoney**
+Defined in: [src/notifications.ts:59](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L59)
 
 ##### codepro
 
 > **codepro**: `boolean`
 
-Defined in: [notifications.ts:39](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L39)
+Defined in: [src/notifications.ts:35](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L35)
 
 Признак того, что перевод защищен кодом протекции. В ЮMoney больше нельзя делать переводы с кодом протекции, поэтому параметр всегда имеет значение `false`.
 
@@ -227,7 +369,7 @@ Defined in: [notifications.ts:39](https://github.com/AlexXanderGrib/yoomoney-sdk
 
 > **currency**: `"643"`
 
-Defined in: [notifications.ts:23](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L23)
+Defined in: [src/notifications.ts:19](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L19)
 
 Код валюты — всегда `643` (рубль РФ согласно ISO 4217).
 
@@ -235,84 +377,55 @@ Defined in: [notifications.ts:23](https://github.com/AlexXanderGrib/yoomoney-sdk
 
 > **datetime**: `string`
 
-Defined in: [notifications.ts:26](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L26)
+Defined in: [src/notifications.ts:22](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L22)
 
 Дата и время совершения перевода.
 
-##### ~~email?~~
+##### email?
 
-> `optional` **email**: `string`
+> `optional` **email?**: `string`
 
-Defined in: [notifications.ts:84](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L84)
+Defined in: [src/notifications.ts:57](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L57)
 
-Адрес электронной почты отправителя перевода. Если почта не
-запрашивалась, параметр содержит пустую строку.
+##### fathersname?
 
-###### Deprecated
+> `optional` **fathersname?**: `string`
 
-**Больше не предоставляется ЮMoney**
+Defined in: [src/notifications.ts:56](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L56)
 
-##### ~~fathersname?~~
+##### firstname?
 
-> `optional` **fathersname**: `string`
+> `optional` **firstname?**: `string`
 
-Defined in: [notifications.ts:76](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L76)
+Defined in: [src/notifications.ts:55](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L55)
 
-Отчество.
+##### flat?
 
-###### Deprecated
+> `optional` **flat?**: `string`
 
-**Больше не предоставляется ЮMoney**
-
-##### ~~firstname?~~
-
-> `optional` **firstname**: `string`
-
-Defined in: [notifications.ts:69](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L69)
-
-Имя.
-
-###### Deprecated
-
-**Больше не предоставляется ЮMoney**
-
-##### ~~flat?~~
-
-> `optional` **flat**: `string`
-
-Defined in: [notifications.ts:127](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L127)
-
-Квартира.
-
-###### Deprecated
-
-**Больше не предоставляется ЮMoney**
+Defined in: [src/notifications.ts:63](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L63)
 
 ##### label
 
 > **label**: `string`
 
-Defined in: [notifications.ts:44](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L44)
+Defined in: [src/notifications.ts:40](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L40)
 
 Метка платежа. Если ее нет, параметр содержит пустую строку.
 
-##### ~~lastname?~~
+##### lastname?
 
-> `optional` **lastname**: `string`
+> `optional` **lastname?**: `string`
 
-Defined in: [notifications.ts:62](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L62)
+Defined in: [src/notifications.ts:54](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L54)
 
-Фамилия.
-
-###### Deprecated
-
-**Больше не предоставляется ЮMoney**
+Дополнительные поля для HTTPS из справочника API кошелька.
 
 ##### notification\_type
 
 > **notification\_type**: `"p2p-incoming"` \| `"card-incoming"`
 
-Defined in: [notifications.ts:11](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L11)
+Defined in: [src/notifications.ts:7](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L7)
 
 Для переводов из кошелька — `p2p-incoming`.
 
@@ -322,97 +435,81 @@ Defined in: [notifications.ts:11](https://github.com/AlexXanderGrib/yoomoney-sdk
 
 > **operation\_id**: `string`
 
-Defined in: [notifications.ts:14](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L14)
+Defined in: [src/notifications.ts:10](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L10)
 
 Идентификатор операции в истории счета получателя.
 
-##### ~~phone?~~
+##### phone?
 
-> `optional` **phone**: `string`
+> `optional` **phone?**: `string`
 
-Defined in: [notifications.ts:92](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L92)
-
-Телефон отправителя перевода. Если телефон не запрашивался,
-параметр содержит пустую строку.
-
-###### Deprecated
-
-**Больше не предоставляется ЮMoney**
+Defined in: [src/notifications.ts:58](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L58)
 
 ##### sender
 
 > **sender**: `string`
 
-Defined in: [notifications.ts:34](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L34)
+Defined in: [src/notifications.ts:30](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L30)
 
 Для переводов из кошелька — номер кошелька отправителя.
 
 Для переводов с произвольной карты — параметр содержит пустую
 строку.
 
-##### sha1\_hash
+##### ~~sha1\_hash?~~
 
-> **sha1\_hash**: `string`
+> `optional` **sha1\_hash?**: `string`
 
-Defined in: [notifications.ts:47](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L47)
-
-SHA-1 hash параметров уведомления.
-
-##### ~~street?~~
-
-> `optional` **street**: `string`
-
-Defined in: [notifications.ts:106](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L106)
-
-Улица.
+Defined in: [src/notifications.ts:46](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L46)
 
 ###### Deprecated
 
-**Больше не предоставляется ЮMoney**
+С 18 мая 2026 года для проверки уведомления требуется sign.
 
-##### ~~suite?~~
+##### sign
 
-> `optional` **suite**: `string`
+> **sign**: `string`
 
-Defined in: [notifications.ts:120](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L120)
+Defined in: [src/notifications.ts:43](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L43)
 
-Корпус.
+Подпись HMAC-SHA256 в шестнадцатеричном формате.
 
-###### Deprecated
+##### street?
 
-**Больше не предоставляется ЮMoney**
+> `optional` **street?**: `string`
+
+Defined in: [src/notifications.ts:60](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L60)
+
+##### suite?
+
+> `optional` **suite?**: `string`
+
+Defined in: [src/notifications.ts:62](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L62)
 
 ##### test\_notification
 
 > **test\_notification**: `boolean`
 
-Defined in: [notifications.ts:49](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L49)
+Defined in: [src/notifications.ts:48](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L48)
 
 ##### unaccepted
 
 > **unaccepted**: `boolean`
 
-Defined in: [notifications.ts:55](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L55)
+Defined in: [src/notifications.ts:51](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L51)
 
-Перевод еще не зачислен. Получателю нужно освободить место
-в кошельке или использовать код протекции (если `codepro=true`).
+Для новых переводов ЮMoney передаёт false.
 
-##### withdraw\_amount
+##### withdraw\_amount?
 
-> **withdraw\_amount**: `number`
+> `optional` **withdraw\_amount?**: `number`
 
-Defined in: [notifications.ts:20](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L20)
+Defined in: [src/notifications.ts:16](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L16)
 
-Сумма, которая списана со счета отправителя.
+Сумма списания у отправителя. В тесте из настроек кошелька может отсутствовать.
 
-##### ~~zip?~~
+##### zip?
 
-> `optional` **zip**: `string`
+> `optional` **zip?**: `string`
 
-Defined in: [notifications.ts:134](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/notifications.ts#L134)
-
-Индекс.
-
-###### Deprecated
-
-**Больше не предоставляется ЮMoney**
+Defined in: [src/notifications.ts:64](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/notifications.ts#L64)
