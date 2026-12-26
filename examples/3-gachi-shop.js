@@ -1,33 +1,33 @@
-// ♂️Gachi♂️ магазинчик на Express
-
-const express = require("express");
-
-const app = express();
-// const { YMPaymentFormBuilder, YMNotificationChecker, YMNotificationError } = require("yoomoney-sdk");
-const {
+import express from "express";
+import {
   YMPaymentFormBuilder,
   YMNotificationChecker,
   YMNotificationError
-} = require("..");
+} from "yoomoney-sdk";
+
+const app = express();
 
 // YOOMONEY_SECRET - Секрет для проверки подлинности из настроек уведомлений
+if (!process.env.YOOMONEY_SECRET || !process.env.YOOMONEY_WALLET) {
+  throw new Error("Задайте YOOMONEY_SECRET и YOOMONEY_WALLET");
+}
 const notificationChecker = new YMNotificationChecker(process.env.YOOMONEY_SECRET);
 
-const port = parseInt(process.env.PORT, 30);
+const port = Number(process.env.PORT || 3000);
 
 app.get("/pay", (_req, res) => {
   const builder = new YMPaymentFormBuilder({
-    // 300 баксов
-    sum: (300 * 74.3).toFixed(2),
+    // Сумма списания в рублях
+    sum: 300,
 
     // Номер кошелька получателя (ваш)
-    receiver: "4100117723869225",
+    receiver: process.env.YOOMONEY_WALLET,
 
     // Добавляем метку, чтобы потом вычленить в уведомлении
     label: "payment-001",
 
     // Делаем перенаправление, чтобы пользователь вернулся в магазин
-    // после покупки, обрабатываем на 48 строке
+    // после покупки
     successURL: `http://localhost:${port}/success`
   });
 
@@ -49,7 +49,6 @@ app.get("/success", (_req, res) => {
 // Идём на https://yoomoney.ru/transfer/myservices/http-notification
 // И вписываем туда этот URL на домене, чтобы получить уведомления.
 // Секрет для проверки подлинности от туда делаем переменной окружения
-// см. 14 строку
 
 // Пример DEV: https://aboba.ngrok.io/yoomoney/secret-path/notification
 // Пример PROD: https://myshop.ru/yoomoney/secret-path/notification
@@ -60,20 +59,27 @@ app.post(
   // где вы можете кидать одно и то же уведомление несколько раз
   // лучше выключить
   notificationChecker.middleware({ memo: false }, (req, res) => {
-    console.log(req.body.label);
+    // В рабочем магазине проверьте сумму и метку заказа. Обрабатывайте
+    // каждый operation_id только один раз, в том числе после перезапуска.
+    if (!req.body.test_notification) {
+      console.log("Получен перевод", {
+        operationId: req.body.operation_id,
+        label: req.body.label
+      });
+    }
 
     res.writeHead(200, "OK", { "Content-Type": "text/plain" });
     res.end("ok");
   })
 );
 
-app.use((error, _req, _res, next) => {
+app.use((error, _req, res, next) => {
   if (error instanceof YMNotificationError) {
     // Кто-то попытался отправить фальшивое уведомление об оплате
-    console.log(error);
+    return res.sendStatus(400);
   }
 
-  return next();
+  return next(error);
 });
 
 app.listen(port);

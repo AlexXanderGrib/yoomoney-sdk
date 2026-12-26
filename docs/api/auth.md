@@ -2,7 +2,7 @@
 
 ***
 
-[YooMoney SDK](modules.md) / auth
+[YooMoney SDK](README.md) / auth
 
 # auth
 
@@ -10,7 +10,7 @@
 
 ### Auth
 
-Defined in: [auth.ts:50](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L50)
+Defined in: [src/auth.ts:59](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L59)
 
 Реализует всё необходимое для [авторизации через YooMoney](https://yoomoney.ru/docs/wallet/using-api/authorization/basics)
 
@@ -23,43 +23,15 @@ Defined in: [auth.ts:50](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 ##### Constructor
 
-> **new Auth**(`clientId`, `redirectUrl`, `clientSecret?`, `endpoint?`, `agent?`): [`Auth`](#auth)
+> **new Auth**(`options`): [`Auth`](#auth)
 
-Defined in: [auth.ts:59](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L59)
-
-Creates an instance of Auth.
+Defined in: [src/auth.ts:66](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L66)
 
 ###### Parameters
 
-###### clientId
+###### options
 
-`string`
-
-ID приложения
-
-###### redirectUrl
-
-`string`
-
-URL-перенаправления
-
-###### clientSecret?
-
-`string`
-
-Секретное Слово
-
-###### endpoint?
-
-`string` = `"https://yoomoney.ru/oauth"`
-
-По умолчанию `https://yoomoney.ru/oauth`
-
-###### agent?
-
-`any`
-
-HTTP Agent для использования с Proxy
+[`AuthOptions`](#authoptions)
 
 ###### Returns
 
@@ -67,53 +39,43 @@ HTTP Agent для использования с Proxy
 
 #### Properties
 
-##### agent?
+##### baseURL
 
-> `optional` **agent**: `any`
+> `readonly` **baseURL**: `string`
 
-Defined in: [auth.ts:64](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L64)
-
-HTTP Agent для использования с Proxy
+Defined in: [src/auth.ts:62](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L62)
 
 ##### clientId
 
 > **clientId**: `string`
 
-Defined in: [auth.ts:60](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L60)
-
-ID приложения
+Defined in: [src/auth.ts:60](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L60)
 
 ##### clientSecret?
 
-> `optional` **clientSecret**: `string`
+> `readonly` `optional` **clientSecret?**: `string`
 
-Defined in: [auth.ts:62](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L62)
+Defined in: [src/auth.ts:63](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L63)
 
-Секретное Слово
+##### fetchOptions
 
-##### endpoint
+> `readonly` **fetchOptions**: [`FetchOptions`](index.md#fetchoptions)
 
-> **endpoint**: `string` = `"https://yoomoney.ru/oauth"`
-
-Defined in: [auth.ts:63](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L63)
-
-По умолчанию `https://yoomoney.ru/oauth`
+Defined in: [src/auth.ts:64](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L64)
 
 ##### redirectUrl
 
 > **redirectUrl**: `string`
 
-Defined in: [auth.ts:61](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L61)
-
-URL-перенаправления
+Defined in: [src/auth.ts:61](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L61)
 
 #### Methods
 
 ##### exchangeCode2Token()
 
-> **exchangeCode2Token**(`code`): `Promise`\<`string`\>
+> **exchangeCode2Token**(`code`, `options?`): `Promise`\<`string`\>
 
-Defined in: [auth.ts:118](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L118)
+Defined in: [src/auth.ts:137](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L137)
 
 Обменивает временный токен на постоянный токен авторизации
 
@@ -124,6 +86,12 @@ Defined in: [auth.ts:118](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/97
 `string`
 
 Временный токен (authorization code)
+
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
+
+Настройки этого запроса.
 
 ###### Returns
 
@@ -137,7 +105,7 @@ Defined in: [auth.ts:118](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/97
 
 > **getAuthForm**(`scope`, `instanceName?`): `string`
 
-Defined in: [auth.ts:74](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L74)
+Defined in: [src/auth.ts:97](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L97)
 
 Генерирует html-форму перенаправления пользователя на авторизацию
 
@@ -159,7 +127,7 @@ Defined in: [auth.ts:74](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 > **getAuthUrl**(`scope`, `instanceName?`): `string`
 
-Defined in: [auth.ts:96](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L96)
+Defined in: [src/auth.ts:114](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L114)
 
 Генерирует URL для перенаправления пользователя на авторизацию
 
@@ -181,7 +149,7 @@ Defined in: [auth.ts:96](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 ### YMAuthError
 
-Defined in: [auth.ts:30](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L30)
+Defined in: [src/auth.ts:30](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L30)
 
 Ошибка в процессе авторизации
  YMAuthError
@@ -196,7 +164,7 @@ Defined in: [auth.ts:30](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 > **new YMAuthError**(`code`): [`YMAuthError`](#ymautherror)
 
-Defined in: [auth.ts:35](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L35)
+Defined in: [src/auth.ts:35](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L35)
 
 ###### Parameters
 
@@ -216,26 +184,280 @@ Defined in: [auth.ts:35](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 #### Properties
 
+##### cause?
+
+> `optional` **cause?**: `unknown`
+
+Defined in: [node\_modules/typescript/lib/lib.es2022.error.d.ts:24](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es2022.error.d.ts#L24)
+
+###### Inherited from
+
+`Error.cause`
+
 ##### code
 
 > **code**: `string`
 
-Defined in: [auth.ts:35](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L35)
+Defined in: [src/auth.ts:35](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L35)
 
 Код ошибки
 
+##### message
+
+> **message**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1075](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1075)
+
+###### Inherited from
+
+`Error.message`
+
+##### name
+
+> **name**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1074](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1074)
+
+###### Inherited from
+
+`Error.name`
+
+##### stack?
+
+> `optional` **stack?**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1076](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1076)
+
+###### Inherited from
+
+`Error.stack`
+
+##### stackTraceLimit
+
+> `static` **stackTraceLimit**: `number`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:68](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L68)
+
+The `Error.stackTraceLimit` property specifies the number of stack frames
+collected by a stack trace (whether generated by `new Error().stack` or
+`Error.captureStackTrace(obj)`).
+
+The default value is `10` but may be set to any valid JavaScript number. Changes
+will affect any stack trace captured _after_ the value has been changed.
+
+If set to a non-number value, or set to a negative number, stack traces will
+not capture any frames.
+
+###### Inherited from
+
+`Error.stackTraceLimit`
+
+#### Methods
+
+##### captureStackTrace()
+
+> `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L52)
+
+Creates a `.stack` property on `targetObject`, which when accessed returns
+a string representing the location in the code at which
+`Error.captureStackTrace()` was called.
+
+```js
+const myObject = {};
+Error.captureStackTrace(myObject);
+myObject.stack;  // Similar to `new Error().stack`
+```
+
+The first line of the trace will be prefixed with
+`${myObject.name}: ${myObject.message}`.
+
+The optional `constructorOpt` argument accepts a function. If given, all frames
+above `constructorOpt`, including `constructorOpt`, will be omitted from the
+generated stack trace.
+
+The `constructorOpt` argument is useful for hiding implementation
+details of error generation from the user. For instance:
+
+```js
+function a() {
+  b();
+}
+
+function b() {
+  c();
+}
+
+function c() {
+  // Create an error without stack trace to avoid calculating the stack trace twice.
+  const { stackTraceLimit } = Error;
+  Error.stackTraceLimit = 0;
+  const error = new Error();
+  Error.stackTraceLimit = stackTraceLimit;
+
+  // Capture the stack trace above function b
+  Error.captureStackTrace(error, b); // Neither function c, nor b is included in the stack trace
+  throw error;
+}
+
+a();
+```
+
+###### Parameters
+
+###### targetObject
+
+`object`
+
+###### constructorOpt?
+
+`Function`
+
+###### Returns
+
+`void`
+
+###### Inherited from
+
+`Error.captureStackTrace`
+
+##### isError()
+
+> `static` **isError**(`error`): `error is Error`
+
+Defined in: [node\_modules/typescript/lib/lib.esnext.error.d.ts:21](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.esnext.error.d.ts#L21)
+
+Indicates whether the argument provided is a built-in Error instance or not.
+
+###### Parameters
+
+###### error
+
+`unknown`
+
+###### Returns
+
+`error is Error`
+
+###### Inherited from
+
+`Error.isError`
+
+##### prepareStackTrace()
+
+> `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:56](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L56)
+
+###### Parameters
+
+###### err
+
+`Error`
+
+###### stackTraces
+
+`CallSite`[]
+
+###### Returns
+
+`any`
+
+###### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+###### Inherited from
+
+`Error.prepareStackTrace`
+
 ## Type Aliases
+
+### AuthOptions
+
+> **AuthOptions** = [`FetchOptions`](index.md#fetchoptions) & `object`
+
+Defined in: [src/auth.ts:42](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L42)
+
+Настройки авторизации и параметры запроса токена по умолчанию.
+
+#### Type Declaration
+
+##### baseURL?
+
+> `optional` **baseURL?**: `string`
+
+Базовый URL авторизации. По умолчанию `https://yoomoney.ru/oauth`.
+
+##### clientId
+
+> **clientId**: `string`
+
+ID приложения.
+
+##### clientSecret?
+
+> `optional` **clientSecret?**: `string`
+
+Секрет приложения.
+
+##### redirectUrl
+
+> **redirectUrl**: `string`
+
+URL перенаправления.
+
+***
 
 ### AuthScope
 
-> **AuthScope** = `"account-info"` \| `"operation-history"` \| `"operation-details"` \| `"incoming-transfers"` \| `"payment"` \| `"payment-shop"` \| `"payment-p2p"` \| `"money-source"` \| `string` & `object`
+> **AuthScope** = `"account-info"` \| `"operation-history"` \| `"operation-details"` \| `"payment"` \| `"payment-shop"` \| `"payment-p2p"` \| `"money-source"` \| `string` & `object`
 
-Defined in: [auth.ts:4](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L4)
+Defined in: [src/auth.ts:4](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L4)
 
 ## Variables
 
 ### AuthScope
 
-> **AuthScope**: `Record`\<`string`, [`AuthScope`](#authscope)\>
+> **AuthScope**: `object`
 
-Defined in: [auth.ts:4](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/auth.ts#L4)
+Defined in: [src/auth.ts:4](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/auth.ts#L4)
+
+#### Type Declaration
+
+##### AccountInfo
+
+> `readonly` **AccountInfo**: `"account-info"` = `"account-info"`
+
+##### ~~IncomingTransfers~~
+
+> `readonly` **IncomingTransfers**: `"incoming-transfers"` = `"incoming-transfers"`
+
+###### Deprecated
+
+В текущем перечне прав OAuth это разрешение отсутствует.
+
+##### MoneySource
+
+> `readonly` **MoneySource**: `"money-source"` = `"money-source"`
+
+##### OperationDetails
+
+> `readonly` **OperationDetails**: `"operation-details"` = `"operation-details"`
+
+##### OperationHistory
+
+> `readonly` **OperationHistory**: `"operation-history"` = `"operation-history"`
+
+##### Payment
+
+> `readonly` **Payment**: `"payment"` = `"payment"`
+
+##### PaymentP2P
+
+> `readonly` **PaymentP2P**: `"payment-p2p"` = `"payment-p2p"`
+
+##### PaymentShop
+
+> `readonly` **PaymentShop**: `"payment-shop"` = `"payment-shop"`

@@ -1,7 +1,3 @@
-import { createHash, timingSafeEqual } from "crypto";
-import { parse } from "querystring";
-import type { RequestHandler } from "express";
-
 export type NotificationDTO = {
   /**
    * Для переводов из кошелька — `p2p-incoming`.
@@ -16,8 +12,8 @@ export type NotificationDTO = {
   /** Сумма, которая зачислена на счет получателя. */
   amount: number;
 
-  /** Сумма, которая списана со счета отправителя. */
-  withdraw_amount: number;
+  /** Сумма списания у отправителя. В тесте из настроек кошелька может отсутствовать. */
+  withdraw_amount?: number;
 
   /** Код валюты — всегда `643` (рубль РФ согласно ISO 4217). */
   currency: "643";
@@ -43,94 +39,28 @@ export type NotificationDTO = {
    */
   label: string;
 
-  /** SHA-1 hash параметров уведомления. */
-  sha1_hash: string;
+  /** Подпись HMAC-SHA256 в шестнадцатеричном формате. */
+  sign: string;
+
+  /** @deprecated С 18 мая 2026 года для проверки уведомления требуется sign. */
+  sha1_hash?: string;
 
   test_notification: boolean;
 
-  /**
-   * Перевод еще не зачислен. Получателю нужно освободить место
-   * в кошельке или использовать код протекции (если `codepro=true`).
-   */
+  /** Для новых переводов ЮMoney передаёт false. */
   unaccepted: boolean;
 
-  /**
-   * Фамилия.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   */
+  /** Дополнительные поля для HTTPS из справочника API кошелька. */
   lastname?: string;
-
-  /**
-   * Имя.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   * */
   firstname?: string;
-
-  /**
-   * Отчество.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   *  */
   fathersname?: string;
-
-  /**
-   * Адрес электронной почты отправителя перевода. Если почта не
-   * запрашивалась, параметр содержит пустую строку.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   */
   email?: string;
-
-  /**
-   * Телефон отправителя перевода. Если телефон не запрашивался,
-   * параметр содержит пустую строку.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   */
   phone?: string;
-
-  /**
-   * Город.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   **/
   city?: string;
-
-  /**
-   * Улица.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   *  */
   street?: string;
-
-  /**
-   * Дом.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   *  */
   building?: string;
-
-  /**
-   * Корпус.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   *  */
   suite?: string;
-
-  /**
-   * Квартира.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   *  */
   flat?: string;
-
-  /**
-   * Индекс.
-   *
-   * @deprecated **Больше не предоставляется ЮMoney**
-   *  */
   zip?: string;
 };
 
@@ -144,39 +74,46 @@ export class YMNotificationError extends Error {
   }
 }
 
-/**
- * @template {CallableFunction} T
- *
- * @param {T} function_
- * @return {T}
- */
-function promise<T extends (...parameters: any) => any>(function_: T) {
-  const wrapper = (...parameters: any[]): any => {
-    try {
-      const result = function_(...parameters);
-
-      if (result instanceof Promise) return result;
-
-      return Promise.resolve(result);
-    } catch (error) {
-      return Promise.reject(error);
-    }
-  };
-
-  return wrapper as (
-    ...arguments_: Parameters<T>
-  ) => ReturnType<T> extends Promise<any> ? ReturnType<T> : Promise<ReturnType<T>>;
+// encodeURIComponent leaves these five characters unescaped, unlike RFC 3986.
+function encodeValue(value: string): string {
+  return encodeURIComponent(value).replace(
+    /[!'()*]/g,
+    (char) => "%" + char.charCodeAt(0).toString(16).toUpperCase()
+  );
 }
 
-const signatureFields =
-  "notification_type&operation_id&amount&currency&datetime&sender&codepro&notification_secret&label".split(
-    "&"
-  );
+// Only the Express methods used by the legacy adapter are required.
+type MiddlewareRequest<Body> = AsyncIterable<unknown> & {
+  body: Body;
+  setEncoding(encoding: "utf8"): unknown;
+};
+
+type MiddlewareResponse = {
+  readonly statusCode: number;
+  readonly writableFinished: boolean;
+  readonly destroyed: boolean;
+  once(event: "close", listener: () => void): unknown;
+  sendStatus(code: number): unknown;
+  status(code: number): MiddlewareResponse;
+  send(body?: unknown): unknown;
+  json(body: unknown): unknown;
+};
+
+type Next = (error?: unknown) => void;
+
+function readFields(params: URLSearchParams): Record<string, string> {
+  const fields: Record<string, string> = Object.create(null);
+  for (const [key, value] of params) {
+    if (key in fields) throw new YMNotificationError("Duplicate notification field");
+    fields[key] = value;
+  }
+  return fields;
+}
 
 /**
- * Класс, который реализует [механизм проверки уведомлений от YooMoney](https://yoomoney.ru/docs/wallet/using-api/notification-p2p-incoming#security)
+ * Класс, который реализует [механизм проверки уведомлений от YooMoney](https://yoomoney.ru/docs/payment-buttons/using-api/notifications)
  *
- * @see {@link https://yoomoney.ru/docs/wallet/using-api/notification-p2p-incoming#security|Описание механизма}
+ * @see {@link https://yoomoney.ru/docs/payment-buttons/using-api/notifications|Описание механизма}
  */
 export class NotificationChecker {
   /**
@@ -188,128 +125,176 @@ export class NotificationChecker {
   /**
    * Проверяет полученное уведомление и возвращает типизированную версию
    *
-   * @throws {YMNotificationError} Если хеш уведомления не совпадает
-   * @param {Object} notification Объект уведомления
-   * @return {NotificationDTO}
+   * @throws {YMNotificationError} Если подпись или параметры уведомления некорректны
+   * @param notification Поля формы или URLSearchParams из тела запроса.
    */
-  check(notification: Record<keyof NotificationDTO, string>): NotificationDTO {
-    const notificationWithSecret = {
-      ...notification,
-      notification_secret: this.secret
-    };
+  async check(
+    notification: Record<string, string> | URLSearchParams
+  ): Promise<NotificationDTO> {
+    const { sign, ...fields } =
+      notification instanceof URLSearchParams
+        ? readFields(notification)
+        : notification;
+    if (
+      typeof sign !== "string" ||
+      !/^[0-9a-f]{64}$/.test(sign) ||
+      Object.values(fields).some((value) => typeof value !== "string")
+    ) {
+      throw new YMNotificationError("Invalid notification parameters");
+    }
 
-    const signature = signatureFields
-
-      .map(
-        (key) => notificationWithSecret[key as keyof typeof notificationWithSecret]
-      )
+    const message = Object.keys(fields)
+      .sort()
+      .map((key) => `${key}=${encodeValue(fields[key])}`)
       .join("&");
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+      "raw",
+      encoder.encode(this.secret),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["verify"]
+    );
+    const signature = Uint8Array.from(sign.match(/../g)!, (byte) =>
+      parseInt(byte, 16)
+    );
+    if (
+      !(await crypto.subtle.verify("HMAC", key, signature, encoder.encode(message)))
+    ) {
+      throw new YMNotificationError("Notification signature mismatch");
+    }
 
-    const hash = createHash("sha1").update(signature).digest();
-    const original = Buffer.from(notification.sha1_hash, "hex");
-
-    if (!timingSafeEqual(hash, original)) {
-      throw new YMNotificationError(`Notification hash mismatch`);
+    const {
+      notification_type,
+      currency,
+      operation_id,
+      datetime,
+      sender,
+      label,
+      withdraw_amount
+    } = fields;
+    const isTest = fields.test_notification === "true";
+    if (
+      (notification_type !== "p2p-incoming" &&
+        notification_type !== "card-incoming") ||
+      currency !== "643" ||
+      !operation_id ||
+      !datetime ||
+      sender === undefined ||
+      label === undefined ||
+      !fields.amount ||
+      !Number.isFinite(Number(fields.amount)) ||
+      (withdraw_amount === undefined
+        ? !isTest
+        : !withdraw_amount.trim() || !Number.isFinite(Number(withdraw_amount)))
+    ) {
+      throw new YMNotificationError("Invalid notification parameters");
     }
 
     return {
-      ...notification,
-      amount: Number.parseFloat(notification.amount),
-      notification_type:
-        notification.notification_type as NotificationDTO["notification_type"],
-      withdraw_amount: Number.parseFloat(notification.withdraw_amount) || 0,
-      currency: notification.currency as NotificationDTO["currency"],
-      codepro: notification.codepro === "true",
-      test_notification: notification.test_notification === "true",
-      unaccepted: notification.unaccepted === "true"
+      ...fields,
+      sign,
+      notification_type,
+      currency,
+      operation_id,
+      datetime,
+      sender,
+      label,
+      amount: Number(fields.amount),
+      ...(withdraw_amount !== undefined && {
+        withdraw_amount: Number(withdraw_amount)
+      }),
+      codepro: fields.codepro === "true",
+      test_notification: isTest,
+      unaccepted: fields.unaccepted === "true"
     };
   }
 
   /**
-   *
-   * Упрощает интеграцию с `express`
-   * @deprecated **Экспресс морально устарел - вызывайте {@link check} самостоятельно**
-   *
-   * - Это middleware кидает ошибки, позаботьтесь об их обработке
-   *
-   * @param {Object} [options={}] Параметры обработки запроса
-   * @param {boolean} [options.memo=true] Флаг для включения/отключения пропуска повторяющихся запросов, если один из них был успешно обработан
-   * @param {RequestHandler<Record<string, string>, any, NotificationDTO>=} actualHandler
-   * @return {RequestHandler}
-   *
-   * ##### Пример:
-   * **В начале файла**
+   * Проверяет подпись и записывает результат в `req.body`.
+   * @deprecated Для новых интеграций можно вызвать {@link check} напрямую.
+   * @param options При `memo: true` (по умолчанию) копии с той же подписью
+   * ждут окончания первого запроса. После HTTP 200 этот экземпляр middleware
+   * пропускает повторную обработку. При ошибке возможна повторная доставка.
+   * Для постоянной защиты сохраняйте `operation_id` вместе с заказом.
+   * @param actualHandler Обработчик проверенного уведомления.
+   * @example
    * ```js
-   * const nc = new YMNotificationChecker(process.env.YM_SECRET);
-   *
-   * ```
-   * *`Вариант 1 - Классический`*
-   *
-   * ```js
-   * app.post('/webhook/yoomoney', nc.middleware(), (req, res) => {
-   *  req.body // Это `NotificationDTO`
-   * })
-   * ```
-   *
-   * *`Вариант 2 - Если нужны подсказки типов`*
-   *
-   * ```js
-   * app.post('/webhook/yoomoney', nc.middleware({}, (req, res) => {
-   *  req.body // Это `NotificationDTO`
-   * }))
-   * ```
-   *
-   *  **Обработка ошибок**
-   * ```js
-   * app.use((error, request, response, next) => {
-   *  console.log(error); // [YMNotificationError: Notification hash mismatch]
-   * })
+   * const checker = new NotificationChecker(process.env.YOOMONEY_SECRET);
+   * app.post("/notify", checker.middleware({}, (req, res) => {
+   *   console.log(req.body.operation_id);
+   *   res.sendStatus(200);
+   * }));
    * ```
    */
   middleware(
     options: { memo?: boolean } = {},
-    actualHandler: RequestHandler<Record<string, string>, any, NotificationDTO> = (
-      _request,
-      _response,
-      next
-    ) => next()
-  ): RequestHandler {
-    const calls = new Set<string>();
+    actualHandler: (
+      request: MiddlewareRequest<NotificationDTO>,
+      response: MiddlewareResponse,
+      next: Next
+    ) => unknown = (_request, _response, next) => next()
+  ) {
+    const completed = new Set<string>();
+    const pending = new Map<string, Promise<void>>();
     const { memo = true } = options;
 
-    return async (request, response, next) => {
-      let body: Record<keyof NotificationDTO, string> = {} as any;
-
-      if (!request.body) {
-        const text = await new Promise<string>((resolve, reject) => {
-          let accumulated = "";
-
-          request.on("error", (error) => reject(error));
-          request.on("data", (data) => (accumulated += String(data)));
-          request.on("end", () => resolve(accumulated));
-        });
-
-        body = parse(text) as any;
-      }
-
-      if (typeof request.body === "object") {
-        body = request.body;
-      }
-
-      const key = body.sha1_hash;
-
-      if (memo && calls.has(key)) return next();
-
+    return async (
+      request: MiddlewareRequest<Record<string, string> | undefined>,
+      response: MiddlewareResponse,
+      next: Next
+    ) => {
+      let notification: NotificationDTO;
       try {
-        const notification = this.check(body);
-        request.body = notification;
+        let body: Record<string, string> | URLSearchParams | undefined =
+          request.body;
+        if (body == null) {
+          let text = "";
+          request.setEncoding("utf8");
+          for await (const chunk of request) text += chunk;
+          body = new URLSearchParams(text);
+        }
+        notification = await this.check(body);
       } catch (error) {
         return next(error);
       }
-      if (!memo) return actualHandler(request, response, next);
-      await promise(actualHandler)(request, response, next);
 
-      calls.add(key);
+      const checkedRequest = Object.assign(request, { body: notification });
+      if (!memo) return actualHandler(checkedRequest, response, next);
+
+      const key = notification.sign;
+      while (pending.has(key)) await pending.get(key);
+      if (response.destroyed) return;
+      if (completed.has(key)) return response.sendStatus(200);
+
+      // next() can return before downstream middleware finishes the response.
+      let failed = false;
+      pending.set(
+        key,
+        new Promise<void>((resolve) => {
+          response.once("close", () => {
+            if (
+              !failed &&
+              response.writableFinished &&
+              response.statusCode === 200
+            ) {
+              completed.add(key);
+            }
+            pending.delete(key);
+            resolve();
+          });
+        })
+      );
+
+      try {
+        return await actualHandler(checkedRequest, response, (error) => {
+          if (error) failed = true;
+          next(error);
+        });
+      } catch (error) {
+        failed = true;
+        return next(error);
+      }
     };
   }
 }

@@ -1,40 +1,19 @@
-import { defineConfig } from "vite";
-import dts from "vite-plugin-dts";
-import packageJson from "./package.json" with { type: "json" };
-import { builtinModules } from "module";
-
-const external = [
-  Object.keys(packageJson.devDependencies ?? {}),
-  Object.keys(packageJson.optionalDependencies ?? {}),
-  ...Object.keys(packageJson.dependencies ?? {}),
-  ...builtinModules
-];
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  appType: "custom",
-
-  define: {
-    "process.env.USER_AGENT_STRING": `"${packageJson.name}/${packageJson.version} (+https://npmjs.com/package/${packageJson.name})"`
-  },
-
+  envDir: false,
+  logLevel: "warn",
   build: {
-    target: ["node16"],
+    emptyOutDir: true,
     minify: false,
-
-    rollupOptions: { external },
-
-    lib: {
-      name: "yoomoney-sdk",
-      entry: {
-        index: "./src/index.ts"
-      }
-    }
+    target: "es2022",
+    lib: { entry: "src/index.ts", formats: ["es"], fileName: "index" }
   },
-
-  plugins: [
-    dts({
-      exclude: ["./src/__tests__"],
-      tsconfigPath: "./tsconfig.json"
-    })
-  ]
+  test: {
+    coverage: {
+      include: ["src/**/*.ts"],
+      exclude: ["src/__tests__/**"],
+      reporter: ["text", "lcov"]
+    }
+  }
 });

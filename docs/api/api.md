@@ -2,7 +2,7 @@
 
 ***
 
-[YooMoney SDK](modules.md) / api
+[YooMoney SDK](README.md) / api
 
 # api
 
@@ -10,7 +10,7 @@
 
 ### API
 
-Defined in: [api.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L52)
+Defined in: [src/api.ts:65](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L65)
 
 Имплементирует [основное API YooMoney](https://yoomoney.ru/docs/wallet)
 
@@ -23,29 +23,15 @@ Defined in: [api.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974b
 
 ##### Constructor
 
-> **new API**(`token`, `endpoint?`, `agent?`): [`API`](#api)
+> **new API**(`options`): [`API`](#api)
 
-Defined in: [api.ts:59](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L59)
-
-Creates an instance of API.
+Defined in: [src/api.ts:70](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L70)
 
 ###### Parameters
 
-###### token
+###### options
 
-`string`
-
-Токен авторизации пользователя
-
-###### endpoint?
-
-`string` = `"https://yoomoney.ru/api"`
-
-По умолчанию `https://yoomoney.ru/api`
-
-###### agent?
-
-`any`
+[`APIOptions`](#apioptions)
 
 ###### Returns
 
@@ -53,39 +39,43 @@ Creates an instance of API.
 
 #### Properties
 
-##### agent?
+##### baseURL
 
-> `optional` **agent**: `any`
+> `readonly` **baseURL**: `string`
 
-Defined in: [api.ts:62](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L62)
+Defined in: [src/api.ts:67](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L67)
 
-##### endpoint
+##### fetchOptions
 
-> **endpoint**: `string` = `"https://yoomoney.ru/api"`
+> `readonly` **fetchOptions**: [`FetchOptions`](index.md#fetchoptions)
 
-Defined in: [api.ts:61](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L61)
-
-По умолчанию `https://yoomoney.ru/api`
+Defined in: [src/api.ts:68](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L68)
 
 ##### token
 
 > **token**: `string`
 
-Defined in: [api.ts:60](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L60)
-
-Токен авторизации пользователя
+Defined in: [src/api.ts:66](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L66)
 
 #### Methods
 
 ##### accountInfo()
 
-> **accountInfo**(): `Promise`\<[`AccountInfoResponse`](api.types.md#accountinforesponse)\>
+> **accountInfo**(`options?`): `Promise`\<[`AccountInfoResponse`](api.types.md#accountinforesponse)\>
 
-Defined in: [api.ts:106](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L106)
+Defined in: [src/api.ts:125](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L125)
 
 Получение информации о состоянии счета пользователя.
 
 Требуемые права токена: `account-info`.
+
+###### Parameters
+
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
+
+Настройки этого запроса.
 
 ###### Returns
 
@@ -97,9 +87,9 @@ Defined in: [api.ts:106](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 ##### call()
 
-> **call**\<`T`\>(`method`, `parameters`): `Promise`\<`T`\>
+> **call**\<`T`\>(`method`, `parameters`, `options?`): `Promise`\<`T`\>
 
-Defined in: [api.ts:77](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L77)
+Defined in: [src/api.ts:92](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L92)
 
 Позволяет совершить вызов произвольного метода API
 
@@ -123,6 +113,12 @@ Defined in: [api.ts:77](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974b
 
 Параметры метода
 
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
+
+Настройки этого запроса.
+
 ###### Returns
 
 `Promise`\<`T`\>
@@ -131,20 +127,11 @@ Defined in: [api.ts:77](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974b
 
 ###### Throws
 
-##### incomingTransferAccept()
+##### ~~incomingTransferAccept()~~
 
-> **incomingTransferAccept**(`parameters`): `Promise`\<[`IncomingTransferAcceptResponse`](api.types.md#incomingtransferacceptresponse)\>
+> **incomingTransferAccept**(`parameters`, `options?`): `Promise`\<[`IncomingTransferAcceptResponse`](api.types.md#incomingtransferacceptresponse)\>
 
-Defined in: [api.ts:204](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L204)
-
-Прием входящих переводов, защищенных кодом протекции, и
-переводов до востребования.
-
-Количество попыток приема входящего перевода с кодом протекции
-ограничено. При исчерпании количества попыток, перевод
-автоматически отвергается (перевод возвращается отправителю).
-
-Требуемые права токена: `incoming-transfers`
+Defined in: [src/api.ts:222](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L222)
 
 ###### Parameters
 
@@ -152,27 +139,23 @@ Defined in: [api.ts:204](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 [`IncomingTransferAcceptParameters`](api.types.md#incomingtransferacceptparameters)
 
-Параметры вызова
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
 
 ###### Returns
 
 `Promise`\<[`IncomingTransferAcceptResponse`](api.types.md#incomingtransferacceptresponse)\>
 
-###### Throws
+###### Deprecated
 
-###### Throws
+Приём защищённых переводов отсутствует в текущей документации ЮMoney.
 
-##### incomingTransferReject()
+##### ~~incomingTransferReject()~~
 
-> **incomingTransferReject**(`parameters`): `Promise`\<[`IncomingTransferRejectResponse`](api.types.md#incomingtransferrejectresponse)\>
+> **incomingTransferReject**(`parameters`, `options?`): `Promise`\<[`IncomingTransferRejectResponse`](api.types.md#incomingtransferrejectresponse)\>
 
-Defined in: [api.ts:224](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L224)
-
-Отмена входящих переводов, защищенных кодом протекции, и
-переводов до востребования. При отмене перевода он возвращается
-отправителю.
-
-Требуемые права токена: `incoming-transfers`
+Defined in: [src/api.ts:230](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L230)
 
 ###### Parameters
 
@@ -180,21 +163,23 @@ Defined in: [api.ts:224](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 [`IncomingTransferRejectParameters`](api.types.md#incomingtransferrejectparameters)
 
-Параметры вызова
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
 
 ###### Returns
 
 `Promise`\<[`IncomingTransferRejectResponse`](api.types.md#incomingtransferrejectresponse)\>
 
-###### Throws
+###### Deprecated
 
-###### Throws
+Отклонение защищённых переводов отсутствует в текущей документации ЮMoney.
 
 ##### operationDetails()
 
-> **operationDetails**(`parameters`): `Promise`\<[`Operation`](api.types.md#operation)\>
+> **operationDetails**(`parameters`, `options?`): `Promise`\<[`Operation`](api.types.md#operation)\>
 
-Defined in: [api.ts:138](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L138)
+Defined in: [src/api.ts:160](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L160)
 
 Позволяет получить детальную информацию об операции из истории.
 
@@ -208,6 +193,12 @@ Defined in: [api.ts:138](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 Параметры вызова
 
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
+
+Настройки этого запроса.
+
 ###### Returns
 
 `Promise`\<[`Operation`](api.types.md#operation)\>
@@ -218,9 +209,9 @@ Defined in: [api.ts:138](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 ##### operationHistory()
 
-> **operationHistory**(`parameters?`): `Promise`\<[`OperationHistoryResponse`](api.types.md#operationhistoryresponse)\>
+> **operationHistory**(`parameters?`, `options?`): `Promise`\<[`OperationHistoryResponse`](api.types.md#operationhistoryresponse)\>
 
-Defined in: [api.ts:121](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L121)
+Defined in: [src/api.ts:141](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L141)
 
 Метод позволяет просматривать историю операций (полностью или частично) в постраничном режиме. Записи истории выдаются в обратном хронологическом порядке: от последних к более ранним.
 
@@ -234,6 +225,12 @@ Defined in: [api.ts:121](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 Параметры вызова
 
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
+
+Настройки этого запроса.
+
 ###### Returns
 
 `Promise`\<[`OperationHistoryResponse`](api.types.md#operationhistoryresponse)\>
@@ -244,9 +241,9 @@ Defined in: [api.ts:121](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 ##### processPayment()
 
-> **processPayment**(`parameters`): `Promise`\<[`ProcessPaymentResponse`](api.types.md#processpaymentresponse)\>
+> **processPayment**(`parameters`, `options?`): `Promise`\<[`ProcessPaymentResponse`](api.types.md#processpaymentresponse)\>
 
-Defined in: [api.ts:181](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L181)
+Defined in: [src/api.ts:214](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L214)
 
 Подтверждение платежа, ранее созданного методом
 [request-payment](https://yoomoney.ru/docs/wallet/process-payments/request-payment).
@@ -260,6 +257,12 @@ Defined in: [api.ts:181](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 Параметры вызова
 
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
+
+Настройки этого запроса.
+
 ###### Returns
 
 `Promise`\<[`ProcessPaymentResponse`](api.types.md#processpaymentresponse)\>
@@ -270,9 +273,9 @@ Defined in: [api.ts:181](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 ##### requestPayment()
 
-> **requestPayment**(`parameters`): `Promise`\<[`RequestPaymentResponse`](api.types.md#requestpaymentresponse)\>
+> **requestPayment**(`parameters`, `options?`): `Promise`\<[`RequestPaymentResponse`](api.types.md#requestpaymentresponse)\>
 
-Defined in: [api.ts:163](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L163)
+Defined in: [src/api.ts:187](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L187)
 
 Создание платежа, проверка параметров и возможности приема
 платежа магазином или перевода средств на счет пользователя
@@ -294,6 +297,12 @@ Defined in: [api.ts:163](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 Параметры вызова
 
+###### options?
+
+[`FetchOptions`](index.md#fetchoptions)
+
+Настройки этого запроса.
+
 ###### Returns
 
 `Promise`\<[`RequestPaymentResponse`](api.types.md#requestpaymentresponse)\>
@@ -306,7 +315,7 @@ Defined in: [api.ts:163](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974
 
 ### YMApiError
 
-Defined in: [api.ts:19](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L19)
+Defined in: [src/api.ts:24](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L24)
 
 Ошибка, которую выбрасывает API при ошибочном ответе от сервера
 
@@ -320,7 +329,7 @@ Defined in: [api.ts:19](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974b
 
 > **new YMApiError**(`response`): [`YMApiError`](#ymapierror)
 
-Defined in: [api.ts:26](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L26)
+Defined in: [src/api.ts:31](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L31)
 
 Объект ответа
 
@@ -340,23 +349,203 @@ Defined in: [api.ts:26](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974b
 
 #### Properties
 
+##### cause?
+
+> `optional` **cause?**: `unknown`
+
+Defined in: [node\_modules/typescript/lib/lib.es2022.error.d.ts:24](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es2022.error.d.ts#L24)
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`cause`](#cause-2)
+
 ##### code
 
 > **code**: `string`
 
-Defined in: [api.ts:20](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L20)
+Defined in: [src/api.ts:25](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L25)
+
+##### message
+
+> **message**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1075](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1075)
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`message`](#message-2)
+
+##### name
+
+> **name**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1074](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1074)
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`name`](#name-2)
 
 ##### response
 
 > **response**: `AnyRecord`
 
-Defined in: [api.ts:26](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L26)
+Defined in: [src/api.ts:31](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L31)
+
+##### stack?
+
+> `optional` **stack?**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1076](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1076)
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`stack`](#stack-2)
+
+##### stackTraceLimit
+
+> `static` **stackTraceLimit**: `number`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:68](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L68)
+
+The `Error.stackTraceLimit` property specifies the number of stack frames
+collected by a stack trace (whether generated by `new Error().stack` or
+`Error.captureStackTrace(obj)`).
+
+The default value is `10` but may be set to any valid JavaScript number. Changes
+will affect any stack trace captured _after_ the value has been changed.
+
+If set to a non-number value, or set to a negative number, stack traces will
+not capture any frames.
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`stackTraceLimit`](#stacktracelimit-2)
+
+#### Methods
+
+##### captureStackTrace()
+
+> `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L52)
+
+Creates a `.stack` property on `targetObject`, which when accessed returns
+a string representing the location in the code at which
+`Error.captureStackTrace()` was called.
+
+```js
+const myObject = {};
+Error.captureStackTrace(myObject);
+myObject.stack;  // Similar to `new Error().stack`
+```
+
+The first line of the trace will be prefixed with
+`${myObject.name}: ${myObject.message}`.
+
+The optional `constructorOpt` argument accepts a function. If given, all frames
+above `constructorOpt`, including `constructorOpt`, will be omitted from the
+generated stack trace.
+
+The `constructorOpt` argument is useful for hiding implementation
+details of error generation from the user. For instance:
+
+```js
+function a() {
+  b();
+}
+
+function b() {
+  c();
+}
+
+function c() {
+  // Create an error without stack trace to avoid calculating the stack trace twice.
+  const { stackTraceLimit } = Error;
+  Error.stackTraceLimit = 0;
+  const error = new Error();
+  Error.stackTraceLimit = stackTraceLimit;
+
+  // Capture the stack trace above function b
+  Error.captureStackTrace(error, b); // Neither function c, nor b is included in the stack trace
+  throw error;
+}
+
+a();
+```
+
+###### Parameters
+
+###### targetObject
+
+`object`
+
+###### constructorOpt?
+
+`Function`
+
+###### Returns
+
+`void`
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`captureStackTrace`](#capturestacktrace-2)
+
+##### isError()
+
+> `static` **isError**(`error`): `error is Error`
+
+Defined in: [node\_modules/typescript/lib/lib.esnext.error.d.ts:21](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.esnext.error.d.ts#L21)
+
+Indicates whether the argument provided is a built-in Error instance or not.
+
+###### Parameters
+
+###### error
+
+`unknown`
+
+###### Returns
+
+`error is Error`
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`isError`](#iserror-2)
+
+##### prepareStackTrace()
+
+> `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:56](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L56)
+
+###### Parameters
+
+###### err
+
+`Error`
+
+###### stackTraces
+
+`CallSite`[]
+
+###### Returns
+
+`any`
+
+###### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`prepareStackTrace`](#preparestacktrace-2)
 
 ***
 
 ### YMApiVoidResponseError
 
-Defined in: [api.ts:39](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L39)
+Defined in: [src/api.ts:44](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L44)
 
 Ошибка, если API возвращает пустую строку ответе
 Скорее всего это связано с отсутствием прав токена
@@ -375,7 +564,7 @@ https://github.com/AlexXanderGrib/yoomoney-sdk/issues/4
 
 > **new YMApiVoidResponseError**(): [`YMApiVoidResponseError`](#ymapivoidresponseerror)
 
-Defined in: [api.ts:40](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L40)
+Defined in: [src/api.ts:45](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L45)
 
 ###### Returns
 
@@ -385,11 +574,193 @@ Defined in: [api.ts:40](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974b
 
 [`YMError`](#ymerror).[`constructor`](#constructor-3)
 
+#### Properties
+
+##### cause?
+
+> `optional` **cause?**: `unknown`
+
+Defined in: [node\_modules/typescript/lib/lib.es2022.error.d.ts:24](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es2022.error.d.ts#L24)
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`cause`](#cause-2)
+
+##### message
+
+> **message**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1075](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1075)
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`message`](#message-2)
+
+##### name
+
+> **name**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1074](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1074)
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`name`](#name-2)
+
+##### stack?
+
+> `optional` **stack?**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1076](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1076)
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`stack`](#stack-2)
+
+##### stackTraceLimit
+
+> `static` **stackTraceLimit**: `number`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:68](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L68)
+
+The `Error.stackTraceLimit` property specifies the number of stack frames
+collected by a stack trace (whether generated by `new Error().stack` or
+`Error.captureStackTrace(obj)`).
+
+The default value is `10` but may be set to any valid JavaScript number. Changes
+will affect any stack trace captured _after_ the value has been changed.
+
+If set to a non-number value, or set to a negative number, stack traces will
+not capture any frames.
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`stackTraceLimit`](#stacktracelimit-2)
+
+#### Methods
+
+##### captureStackTrace()
+
+> `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L52)
+
+Creates a `.stack` property on `targetObject`, which when accessed returns
+a string representing the location in the code at which
+`Error.captureStackTrace()` was called.
+
+```js
+const myObject = {};
+Error.captureStackTrace(myObject);
+myObject.stack;  // Similar to `new Error().stack`
+```
+
+The first line of the trace will be prefixed with
+`${myObject.name}: ${myObject.message}`.
+
+The optional `constructorOpt` argument accepts a function. If given, all frames
+above `constructorOpt`, including `constructorOpt`, will be omitted from the
+generated stack trace.
+
+The `constructorOpt` argument is useful for hiding implementation
+details of error generation from the user. For instance:
+
+```js
+function a() {
+  b();
+}
+
+function b() {
+  c();
+}
+
+function c() {
+  // Create an error without stack trace to avoid calculating the stack trace twice.
+  const { stackTraceLimit } = Error;
+  Error.stackTraceLimit = 0;
+  const error = new Error();
+  Error.stackTraceLimit = stackTraceLimit;
+
+  // Capture the stack trace above function b
+  Error.captureStackTrace(error, b); // Neither function c, nor b is included in the stack trace
+  throw error;
+}
+
+a();
+```
+
+###### Parameters
+
+###### targetObject
+
+`object`
+
+###### constructorOpt?
+
+`Function`
+
+###### Returns
+
+`void`
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`captureStackTrace`](#capturestacktrace-2)
+
+##### isError()
+
+> `static` **isError**(`error`): `error is Error`
+
+Defined in: [node\_modules/typescript/lib/lib.esnext.error.d.ts:21](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.esnext.error.d.ts#L21)
+
+Indicates whether the argument provided is a built-in Error instance or not.
+
+###### Parameters
+
+###### error
+
+`unknown`
+
+###### Returns
+
+`error is Error`
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`isError`](#iserror-2)
+
+##### prepareStackTrace()
+
+> `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:56](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L56)
+
+###### Parameters
+
+###### err
+
+`Error`
+
+###### stackTraces
+
+`CallSite`[]
+
+###### Returns
+
+`any`
+
+###### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+###### Inherited from
+
+[`YMError`](#ymerror).[`prepareStackTrace`](#preparestacktrace-2)
+
 ***
 
 ### YMError
 
-Defined in: [api.ts:9](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L9)
+Defined in: [src/api.ts:14](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L14)
 
 Базовый класс для ошибок API
 Напрямую не инстанциируется, но может использоваться для проверки instanceof
@@ -409,7 +780,7 @@ Defined in: [api.ts:9](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974ba
 
 > **new YMError**(`message`, `options?`): [`YMError`](#ymerror)
 
-Defined in: [api.ts:10](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974bab8fc4cb959ca81e6e5feb992d1063fa30fb/src/api.ts#L10)
+Defined in: [src/api.ts:15](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L15)
 
 ###### Parameters
 
@@ -428,3 +799,209 @@ Defined in: [api.ts:10](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/974b
 ###### Overrides
 
 `Error.constructor`
+
+#### Properties
+
+##### cause?
+
+> `optional` **cause?**: `unknown`
+
+Defined in: [node\_modules/typescript/lib/lib.es2022.error.d.ts:24](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es2022.error.d.ts#L24)
+
+###### Inherited from
+
+`Error.cause`
+
+##### message
+
+> **message**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1075](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1075)
+
+###### Inherited from
+
+`Error.message`
+
+##### name
+
+> **name**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1074](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1074)
+
+###### Inherited from
+
+`Error.name`
+
+##### stack?
+
+> `optional` **stack?**: `string`
+
+Defined in: [node\_modules/typescript/lib/lib.es5.d.ts:1076](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.es5.d.ts#L1076)
+
+###### Inherited from
+
+`Error.stack`
+
+##### stackTraceLimit
+
+> `static` **stackTraceLimit**: `number`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:68](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L68)
+
+The `Error.stackTraceLimit` property specifies the number of stack frames
+collected by a stack trace (whether generated by `new Error().stack` or
+`Error.captureStackTrace(obj)`).
+
+The default value is `10` but may be set to any valid JavaScript number. Changes
+will affect any stack trace captured _after_ the value has been changed.
+
+If set to a non-number value, or set to a negative number, stack traces will
+not capture any frames.
+
+###### Inherited from
+
+`Error.stackTraceLimit`
+
+#### Methods
+
+##### captureStackTrace()
+
+> `static` **captureStackTrace**(`targetObject`, `constructorOpt?`): `void`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L52)
+
+Creates a `.stack` property on `targetObject`, which when accessed returns
+a string representing the location in the code at which
+`Error.captureStackTrace()` was called.
+
+```js
+const myObject = {};
+Error.captureStackTrace(myObject);
+myObject.stack;  // Similar to `new Error().stack`
+```
+
+The first line of the trace will be prefixed with
+`${myObject.name}: ${myObject.message}`.
+
+The optional `constructorOpt` argument accepts a function. If given, all frames
+above `constructorOpt`, including `constructorOpt`, will be omitted from the
+generated stack trace.
+
+The `constructorOpt` argument is useful for hiding implementation
+details of error generation from the user. For instance:
+
+```js
+function a() {
+  b();
+}
+
+function b() {
+  c();
+}
+
+function c() {
+  // Create an error without stack trace to avoid calculating the stack trace twice.
+  const { stackTraceLimit } = Error;
+  Error.stackTraceLimit = 0;
+  const error = new Error();
+  Error.stackTraceLimit = stackTraceLimit;
+
+  // Capture the stack trace above function b
+  Error.captureStackTrace(error, b); // Neither function c, nor b is included in the stack trace
+  throw error;
+}
+
+a();
+```
+
+###### Parameters
+
+###### targetObject
+
+`object`
+
+###### constructorOpt?
+
+`Function`
+
+###### Returns
+
+`void`
+
+###### Inherited from
+
+`Error.captureStackTrace`
+
+##### isError()
+
+> `static` **isError**(`error`): `error is Error`
+
+Defined in: [node\_modules/typescript/lib/lib.esnext.error.d.ts:21](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/typescript/lib/lib.esnext.error.d.ts#L21)
+
+Indicates whether the argument provided is a built-in Error instance or not.
+
+###### Parameters
+
+###### error
+
+`unknown`
+
+###### Returns
+
+`error is Error`
+
+###### Inherited from
+
+`Error.isError`
+
+##### prepareStackTrace()
+
+> `static` **prepareStackTrace**(`err`, `stackTraces`): `any`
+
+Defined in: [node\_modules/@types/node/globals.d.ts:56](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/../node_modules/@types/node/globals.d.ts#L56)
+
+###### Parameters
+
+###### err
+
+`Error`
+
+###### stackTraces
+
+`CallSite`[]
+
+###### Returns
+
+`any`
+
+###### See
+
+https://v8.dev/docs/stack-trace-api#customizing-stack-traces
+
+###### Inherited from
+
+`Error.prepareStackTrace`
+
+## Type Aliases
+
+### APIOptions
+
+> **APIOptions** = [`FetchOptions`](index.md#fetchoptions) & `object`
+
+Defined in: [src/api.ts:52](https://github.com/AlexXanderGrib/yoomoney-sdk/blob/main/src/api.ts#L52)
+
+Настройки клиента API и параметры запросов по умолчанию.
+
+#### Type Declaration
+
+##### baseURL?
+
+> `optional` **baseURL?**: `string`
+
+Базовый URL методов кошелька. По умолчанию `https://yoomoney.ru/api`.
+
+##### token
+
+> **token**: `string`
+
+Токен авторизации пользователя.

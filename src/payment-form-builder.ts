@@ -1,6 +1,5 @@
-import { FormBuilder } from "redirect-form-builder";
-import type { URL } from "url";
-import type { AutoComplete } from "./autocomplete";
+import { postForm } from "./form.js";
+import type { AutoComplete } from "./autocomplete.js";
 
 export const PaymentType = {
   FromCard: "AC",
@@ -24,13 +23,7 @@ export type FormConfig = {
    */
   receiver: string;
   /**
-   * Возможные значения:
-   *
-   * `button` — единственное валидной значение;
-   *
-   * Остальные сохранены для обратной совместимости
-   *
-   *
+   * Для формы ЮMoney используйте `button` (по умолчанию).
    */
   quickPayForm?: AutoComplete<QuickPayForm>;
 
@@ -119,51 +112,7 @@ export type FormConfig = {
   needAddress?: boolean;
 };
 
-type FormQueryObject = Record<
-  "receiver" | "quickpay-form" | "paymentType" | "sum",
-  string
-> &
-  Partial<
-    Record<
-      | "formcomment"
-      | "short-dest"
-      | "label"
-      | "comment"
-      | "successURL"
-      | "need-fio"
-      | "need-email"
-      | "need-phone"
-      | "need-address"
-      | "targets",
-      string
-    >
-  >;
-
-/**
- *
- * @param {FormConfig} config
- * @return {FormQueryObject}
- */
-function convert(config: FormConfig): FormQueryObject {
-  return {
-    "quickpay-form": config.quickPayForm ?? "button",
-    paymentType: config.paymentType ?? PaymentType.FromCard,
-    receiver: config.receiver,
-    sum: config.sum.toString(),
-    targets: config.targets,
-    "need-address": String(!!config.needAddress),
-    "need-email": String(!!config.needEmail),
-    "need-fio": String(!!config.needFio),
-    "need-phone": String(!!config.needPhone),
-    "short-dest": config.shortDest,
-    comment: config.comment,
-    formcomment: config.formComment,
-    label: config.label,
-    successURL: config.successURL
-  };
-}
-
-const FORM_ACTION_URL = "https://yoomoney.ru/quickpay/confirm.xml";
+const FORM_ACTION_URL = "https://yoomoney.ru/quickpay/confirm";
 
 /**
  * Генерирует HTML формы для переводов
@@ -193,28 +142,27 @@ export class PaymentFormBuilder {
   private _makeSetter<T extends keyof FormConfig>(
     field: T
   ): (value: FormConfig[T]) => this {
-    return (value: FormConfig[T]) => Object.defineProperty(this, field, { value });
+    return (value) => {
+      this.config[field] = value;
+      return this;
+    };
   }
 
   /**
    * Задаёт сумму платежа
    *
-   * @alias {@link setSum}
+   * @see {@link setSum}
    * @param {string | number} amount Сумма
    * @return {this}
    */
   setAmount(amount: number | string): this {
-    this.config.sum = Number.parseFloat(
-      Number.parseFloat(amount.toString()).toFixed(2)
-    );
-
-    return this;
+    return this.setSum(amount);
   }
 
   /**
    * Задаёт сумму платежа
    *
-   * @alias {@link setAmount}
+   * @see {@link setAmount}
    * @param {string | number} amount Сумма
    * @return {this}
    */
@@ -311,7 +259,27 @@ export class PaymentFormBuilder {
    * @return {string}
    */
   buildHtml(fullPage = false): string {
-    const fields = convert(this.config);
-    return new FormBuilder(this.url, "POST", fields).buildHtml(fullPage);
+    const c = this.config;
+    return postForm(
+      this.url,
+      {
+        receiver: c.receiver,
+        "quickpay-form": c.quickPayForm ?? QuickPayForm.Button,
+        paymentType: c.paymentType ?? PaymentType.FromCard,
+        sum: c.sum.toString(),
+        label: c.label,
+        successURL: c.successURL,
+        // Preserve legacy options only when explicitly requested.
+        targets: c.targets,
+        "need-address": c.needAddress,
+        "need-email": c.needEmail,
+        "need-fio": c.needFio,
+        "need-phone": c.needPhone,
+        "short-dest": c.shortDest,
+        comment: c.comment,
+        formcomment: c.formComment
+      },
+      fullPage
+    );
   }
 }

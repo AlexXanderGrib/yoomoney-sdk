@@ -1,6 +1,11 @@
-import type * as t from "./api.types";
-import { type Agent, fetch, type QueryStringifiable } from "./fetch";
-import type { AnyRecord } from "./shared.types";
+import type * as t from "./api.types.js";
+import {
+  type FetchOptions,
+  post,
+  trimTrailingSlashes,
+  type QueryStringifiable
+} from "./fetch.js";
+import type { AnyRecord } from "./shared.types.js";
 
 /**
  * Базовый класс для ошибок API
@@ -43,6 +48,14 @@ export class YMApiVoidResponseError extends YMError {
   }
 }
 
+/** Настройки клиента API и параметры запросов по умолчанию. */
+export type APIOptions = FetchOptions & {
+  /** Токен авторизации пользователя. */
+  token: string;
+  /** Базовый URL методов кошелька. По умолчанию `https://yoomoney.ru/api`. */
+  baseURL?: string;
+};
+
 /**
  * Имплементирует [основное API YooMoney](https://yoomoney.ru/docs/wallet)
  *
@@ -50,17 +63,18 @@ export class YMApiVoidResponseError extends YMError {
  * @class API
  */
 export class API {
-  /**
-   * Creates an instance of API.
-   * @param {string} token Токен авторизации пользователя
-   * @param {string=} [endpoint="https://yoomoney.ru/api"] По умолчанию `https://yoomoney.ru/api`
-   * @param {Agent=} [agent]
-   */
-  constructor(
-    public token: string,
-    public endpoint = "https://yoomoney.ru/api",
-    public agent?: Agent
-  ) {}
+  token: string;
+  readonly baseURL: string;
+  readonly fetchOptions: FetchOptions;
+
+  constructor(options: APIOptions) {
+    const { token, baseURL = "https://yoomoney.ru/api", ...fetchOptions } = options;
+    if (typeof token !== "string" || !token)
+      throw new TypeError("Use new API({ token }) with a non-empty token");
+    this.token = token;
+    this.baseURL = trimTrailingSlashes(baseURL);
+    this.fetchOptions = fetchOptions;
+  }
 
   /**
    * Позволяет совершить вызов произвольного метода API
@@ -72,21 +86,25 @@ export class API {
    * @throws {YMApiError}
    * @throws {YMApiVoidResponseError}
    *
+   * @param options Настройки этого запроса.
    * @return {Promise<T>}
    */
-  async call<T = any>(method: string, parameters: QueryStringifiable): Promise<T> {
-    const data = await fetch(
-      `${this.endpoint}/${method}`,
+  async call<T = any>(
+    method: string,
+    parameters: QueryStringifiable,
+    options?: FetchOptions
+  ): Promise<T> {
+    const data = await post(
+      `${this.baseURL}/${method.replace(/^\/+/, "")}`,
       parameters,
-      { Authorization: `Bearer ${this.token}` },
-      this.agent
+      this.fetchOptions,
+      options,
+      `Bearer ${this.token}`
     );
 
-    if (data.error) throw new YMApiError(data);
+    if (data?.error) throw new YMApiError(data);
 
-    /* istanbul ignore next */
-    if (typeof data === "string" && data.trim() === "") {
-      /* istanbul ignore next */
+    if (data == null || (typeof data === "string" && data.trim() === "")) {
       throw new YMApiVoidResponseError();
     }
 
@@ -101,10 +119,11 @@ export class API {
    * @throws {YMApiError}
    * @throws {YMApiVoidResponseError}
    *
-   * @return {t.AccountInfoResponse}
+   * @param options Настройки этого запроса.
+   * @return {Promise<t.AccountInfoResponse>}
    */
-  async accountInfo(): Promise<t.AccountInfoResponse> {
-    return await this.call("account-info", {});
+  async accountInfo(options?: FetchOptions): Promise<t.AccountInfoResponse> {
+    return this.call("account-info", {}, options);
   }
 
   /**
@@ -116,12 +135,14 @@ export class API {
    * @throws {YMApiVoidResponseError}
    *
    * @param {t.OperationHistoryParameters=} [parameters={}] Параметры вызова
+   * @param options Настройки этого запроса.
    * @return {Promise<t.OperationHistoryResponse>}
    */
   async operationHistory(
-    parameters: t.OperationHistoryParameters = {}
+    parameters: t.OperationHistoryParameters = {},
+    options?: FetchOptions
   ): Promise<t.OperationHistoryResponse> {
-    return await this.call("operation-history", parameters);
+    return this.call("operation-history", parameters, options);
   }
 
   /**
@@ -133,12 +154,14 @@ export class API {
    * @throws {YMApiVoidResponseError}
    *
    * @param {t.OperationDetailsParameters} parameters Параметры вызова
+   * @param options Настройки этого запроса.
    * @return {Promise<t.Operation>}
    */
   async operationDetails(
-    parameters: t.OperationDetailsParameters
+    parameters: t.OperationDetailsParameters,
+    options?: FetchOptions
   ): Promise<t.Operation> {
-    return await this.call("operation-details", parameters);
+    return this.call("operation-details", parameters, options);
   }
 
   /**
@@ -158,13 +181,22 @@ export class API {
    * @throws {YMApiVoidResponseError}
    *
    * @param {t.RequestPaymentParameters} parameters Параметры вызова
+   * @param options Настройки этого запроса.
    * @return {Promise<t.RequestPaymentResponse>}
    */
   async requestPayment(
-    parameters: t.RequestPaymentParameters
+    parameters: t.RequestPaymentParameters,
+    options?: FetchOptions
   ): Promise<t.RequestPaymentResponse> {
-    /* istanbul ignore next */
-    return await this.call("request-payment", parameters);
+    if (
+      parameters.pattern_id === "p2p" &&
+      (parameters.amount == null) === (parameters.amount_due == null)
+    ) {
+      throw new TypeError(
+        "P2P transfers require exactly one of amount or amount_due"
+      );
+    }
+    return this.call("request-payment", parameters, options);
   }
 
   /**
@@ -176,55 +208,29 @@ export class API {
    * @throws {YMApiVoidResponseError}
    *
    * @param {t.ProcessPaymentParameters} parameters Параметры вызова
+   * @param options Настройки этого запроса.
    * @return {Promise<t.ProcessPaymentResponse>}
    */
   async processPayment(
-    parameters: t.ProcessPaymentParameters
+    parameters: t.ProcessPaymentParameters,
+    options?: FetchOptions
   ): Promise<t.ProcessPaymentResponse> {
-    /* istanbul ignore next */
-    return await this.call("process-payment", parameters);
+    return this.call("process-payment", parameters, options);
   }
 
-  /**
-   * Прием входящих переводов, защищенных кодом протекции, и
-   * переводов до востребования.
-   *
-   * Количество попыток приема входящего перевода с кодом протекции
-   * ограничено. При исчерпании количества попыток, перевод
-   * автоматически отвергается (перевод возвращается отправителю).
-   *
-   * Требуемые права токена: `incoming-transfers`
-   *
-   * @throws {YMApiError}
-   * @throws {YMApiVoidResponseError}
-   *
-   * @param {t.IncomingTransferAcceptParameters} parameters Параметры вызова
-   * @return {Promise<t.IncomingTransferAcceptResponse>}
-   */
+  /** @deprecated Приём защищённых переводов отсутствует в текущей документации ЮMoney. */
   async incomingTransferAccept(
-    parameters: t.IncomingTransferAcceptParameters
+    parameters: t.IncomingTransferAcceptParameters,
+    options?: FetchOptions
   ): Promise<t.IncomingTransferAcceptResponse> {
-    /* istanbul ignore next */
-    return await this.call("incoming-transfer-accept", parameters);
+    return this.call("incoming-transfer-accept", parameters, options);
   }
 
-  /**
-   * Отмена входящих переводов, защищенных кодом протекции, и
-   * переводов до востребования. При отмене перевода он возвращается
-   * отправителю.
-   *
-   * Требуемые права токена: `incoming-transfers`
-   *
-   * @throws {YMApiError}
-   * @throws {YMApiVoidResponseError}
-   *
-   * @param {t.IncomingTransferRejectParameters} parameters Параметры вызова
-   * @return {Promise<t.IncomingTransferRejectResponse>}
-   */
+  /** @deprecated Отклонение защищённых переводов отсутствует в текущей документации ЮMoney. */
   async incomingTransferReject(
-    parameters: t.IncomingTransferRejectParameters
+    parameters: t.IncomingTransferRejectParameters,
+    options?: FetchOptions
   ): Promise<t.IncomingTransferRejectResponse> {
-    /* istanbul ignore next */
-    return await this.call("incoming-transfer-accept", parameters);
+    return this.call("incoming-transfer-reject", parameters, options);
   }
 }

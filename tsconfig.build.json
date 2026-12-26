@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist",
+    "stripInternal": true,
+    "noEmitOnError": true
+  },
+  "exclude": ["src/__tests__"]
+}
