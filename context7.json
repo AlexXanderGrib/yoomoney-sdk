@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "yoomoney-sdk",
+  "description": "Unofficial TypeScript SDK for the YooMoney Wallet API on Node.js, Bun and Cloudflare Workers. Supports OAuth, wallet transactions, payment forms and notification verification.",
+  "excludeFolders": [
+    ".github",
+    "node_modules",
+    "dist"
+  ],
+  "excludeFiles": [
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE.txt"
+  ]
+}
